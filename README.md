@@ -1,7 +1,7 @@
 # Paradoks Modernisasi Pendidikan Indonesia (Machine Learning Final Project)
 
 **Repositori:** [nicholasbenaya/Machine-Learning-FP](https://github.com/nicholasbenaya/Machine-Learning-FP)  
-**Status Dokumen:** Laporan Sementara (per Kamis, 10 Desember 2026)  
+**Status Dokumen:** Laporan Progres Implementasi (per Kamis, 10 Desember 2026)  
 **Jadwal:** Presentasi Proposal (Senin, 7 Desember 2026, Selesai) | Presentasi & Demonstrasi Final (Senin, 14 Desember 2026)
 
 ## Anggota Kelompok
@@ -15,26 +15,24 @@
 
 ## Ringkasan Proyek
 
-Proyek ini memodelkan mikrodata resmi **OECD PISA Indonesia** (gabungan siklus **2022** sebanyak `13.439` siswa / `410` sekolah dan **2025** sebanyak `14.168` siswa / `419` sekolah, total `~27.607` siswa dan `829` sekolah) untuk menjawab paradoks stagnasi skor PISA selama 25 tahun (2000-2025) di tengah meluasnya akses sekolah (~90%) dan perangkat digital.
+Proyek ini memodelkan mikrodata resmi **OECD PISA 2022 Indonesia** (`13.439` siswa di `410` sekolah, `56` fitur terkurasi pasca-gabung Kuesioner Siswa + Kepala Sekolah) untuk menjawab paradoks stagnasi skor PISA selama 25 tahun (2000-2025) di tengah meluasnya akses sekolah (~90%) dan perangkat digital.
 
 Pemodelan dirumuskan dalam tiga tahap Machine Learning yang saling terhubung pada dataset yang sama:
 1. **Regresi:** Memprediksi skor kognitif kontinu siswa (Matematika, Membaca, Sains) dari fitur akses TIK/distraksi digital, latar sosial-ekonomi (`ESCS`), dukungan guru, dan fasilitas sekolah.
-2. **Klasifikasi (Deteksi Dini Risiko):** Menandai siswa yang berada di bawah batas kompetensi dasar **Level 2 OECD** (~420 Matematika, ~407 Membaca, ~410 Sains).
+2. **Klasifikasi (Deteksi Dini Risiko):** Menandai siswa yang berada di bawah batas kompetensi dasar **Level 2 OECD** (`420.07` Matematika, `407.47` Membaca, `409.54` Sains).
 3. **Explainability, Klasterisasi & Simulasi "What-If":** Membedah model tahap 1-2 dengan **TreeSHAP** untuk mengukur penyebab skor naik/turun, **K-Means / GMM** untuk memetakan arketipe siswa, serta **Simulator Kebijakan "What-If"** (Streamlit/Gradio) untuk menguji skenario perbaikan fitur.
 
 ---
 
-## 1. Progres yang Sudah Dikerjakan (Tahap Proposal & Perencanaan)
+## 1. Progres Tahap Proposal & Perencanaan
 
 | No | Task / Pekerjaan | Status | Tanggal | Keterangan / Keluaran |
 | :-: | :--- | :---: | :---: | :--- |
 | 1 | Perumusan topik & validasi data resmi OECD PISA Indonesia (2000-2025) serta benchmark Vietnam & OECD 2025 | Selesai | 6 Des 2026 | Data resmi PISA 2022 (`13.439` siswa, `410` sekolah) & PISA 2025 (`14.168` siswa, `419` sekolah, rilis 8 Sept 2026) terverifikasi. |
-| 2 | Penyusunan dokumen proposal lengkap (masalah, dataset, preprocessing, model, evaluasi, pembagian tugas, jadwal) | Selesai | 6 Des 2026 | Dokumen `ML_Final_Project_Proposal_PISA_Indonesia.pdf` (3 halaman A4). |
-| 3 | Pembuatan 2 grafik data resmi OECD PISA (tren 25 tahun 2000-2025 & perbandingan PISA 2025 IDN-VNM-OECD) | Selesai | 6 Des 2026 | Dua grafik 300 DPI tervalidasi tanpa tumpukan label, tertanam di slide presentasi. |
-| 4 | Pembuatan dek presentasi proposal berbahasa Indonesia + *speaker notes* per slide | Selesai | 6 Des 2026 | Dek `Proposal_Proyek_Akhir_ML_PISA_Indonesia.pptx` dengan gaya minimalis monokrom biru-abu. |
-| 5 | Pengisian identitas 4 anggota kelompok & penyesuaian struktur menjadi 9 slide | Selesai | 7 Des 2026 | Nama & NRP anggota tercantum di Slide 1; struktur slide diringkas sesuai kebutuhan presentasi. |
-| 6 | Revisi Slide `01` (Latar Belakang) & Slide `02` (Rumusan Masalah & Tujuan ML) agar lebih intuitif | Selesai | 7 Des 2026 | Menambahkan definisi PISA & isi kuesionernya, alasan penggunaan ~27.607 data individu vs. 9 titik tahunan, serta keterkaitan Regresi, Klasifikasi, SHAP, Klaster, dan "What-If". |
-| 7 | Presentasi Proposal & verifikasi kesesuaian seluruh kriteria penilaian | Selesai | 7 Des 2026 | Seluruh 6 poin wajib proposal (masalah, dataset, preprocessing, model, evaluasi, pembagian tugas) terpenuhi. |
+| 2 | Penyusunan dokumen proposal lengkap (masalah, dataset, preprocessing, model, evaluasi, pembagian tugas, jadwal) | Selesai | 6 Des 2026 | Dokumen proposal 3 halaman A4. |
+| 3 | Pembuatan 2 grafik data resmi OECD PISA (tren 25 tahun 2000-2025 & perbandingan PISA 2025 IDN-VNM-OECD) | Selesai | 6 Des 2026 | Dua grafik 300 DPI tertanam di slide presentasi proposal. |
+| 4 | Pembuatan dek presentasi proposal berbahasa Indonesia + *speaker notes* per slide | Selesai | 6-7 Des 2026 | Dek 9 slide dengan revisi intuitif pada Slide `01` dan `02`. |
+| 5 | Presentasi Proposal & verifikasi kesesuaian seluruh kriteria penilaian | Selesai | 7 Des 2026 | Seluruh 6 poin wajib proposal terpenuhi. |
 
 ---
 
@@ -42,35 +40,71 @@ Pemodelan dirumuskan dalam tiga tahap Machine Learning yang saling terhubung pad
 
 | No | Task / Pekerjaan | Penanggung Jawab | Status | Keterangan & Ketergantungan (Dependency) |
 | :-: | :--- | :--- | :---: | :--- |
-| 1 | Unduh & parsing file `.sav` OECD PISA 2022 & 2025 (`pyreadstat`), gabung Siswa + Sekolah via `CNTSCHID`, harmonisasi ~40-60 fitur, simpan dataset Parquet bersih, serta kunci split 5-fold `GroupKFold` (`school_id`) dan `ColumnTransformer` | Anggota 1 | Belum | **Prioritas utama (blocker inti).** Harus selesai terlebih dahulu agar dataset bersih, skema fitur final, dan indeks split `GroupKFold` dapat dipakai seragam oleh seluruh anggota. |
-| 2 | Latih & tuning model Baseline (Weighted Mean/Majority, Ridge, Logistic Regression), Random Forest, LightGBM, dan XGBoost untuk Regresi & Klasifikasi; tangani *class imbalance* dan uji stabilitas `PV1`-`PV10` | Anggota 2 | Belum | **Menunggu Task 1 selesai** untuk pelatihan pada data asli. Sambil menunggu, skrip pipeline training, *hyperparameter tuning*, dan validasi `GroupKFold` sudah dapat ditulis memakai skema dummy. |
-| 3 | Bangun arsitektur **PyTorch Tabular Residual MLP** (entity embeddings, BatchNorm, Dropout, weighted Huber/BCE loss) & jalankan klasterisasi **K-Means / GMM** (Silhouette + PCA/UMAP) | Anggota 3 | Belum | **Bisa langsung dikerjakan tanpa menunggu Task 1 selesai.** Arsitektur PyTorch, *custom Dataset/DataLoader*, fungsi *weighted loss*, dan skrip klasterisasi dapat dibangun serta diuji pada data sintetis lebih dulu; pelatihan final langsung dijalankan setelah file Parquet dari Task 1 tersedia. |
-| 4 | Bangun harness evaluasi terpadu (RMSE/MAE/R² + Bootstrap 95% CI, PR-AUC/ROC-AUC/Macro-F1, Slice Error Kota/Desa & `ESCS`), analisis **TreeSHAP** + simulasi kontrafaktual, serta aplikasi demo **Streamlit / Gradio** | Anggota 4 | Belum | **Bisa dikerjakan sebagian tanpa menunggu Task 1-3 selesai.** Fungsi metrik evaluasi, Bootstrap CI, template *slice analysis*, dan kerangka antarmuka Streamlit/Gradio dapat dibuat sekarang; integrasi SHAP dan hasil akhir menunggu model terlatih dari Task 2 dan Task 3. |
-| 5 | Susun slide Presentasi Final (implementasi, perbandingan metrik model, temuan SHAP & klaster) serta gladi resik demo & Q&A individu | Semua Anggota | Belum | **Menunggu Task 2, 3, dan 4 selesai** untuk memasukkan hasil evaluasi aktual dan tangkapan layar demo. Kerangka slide final dapat mulai disiapkan secara paralel sejak Sabtu, 12 Desember 2026. |
+| 1 | Unduh & parsing `.sav` OECD PISA 2022 (`pyreadstat`), gabung Siswa + Sekolah via `CNTSCHID`, saring kolom unadministered, simpan Parquet bersih, kunci 5-fold `GroupKFold` (`school_id`), `ColumnTransformer`, dan grafik EDA | Anggota 1 | **Selesai** (10 Des 2026) | **Blocker utama terbuka.** Menghasilkan `data/processed/pisa_idn_2022.parquet` (`3.86 MB`, `13.439` siswa, `410` sekolah, `56` fitur -> `120` dimensi tertransformasi, 0 *school leakage*), `splits.parquet`, `feature_schema.json`, dan 2 grafik EDA. |
+| 2 | Latih & tuning model Baseline (Weighted Mean/Majority, Ridge, Logistic Regression), Random Forest, LightGBM, dan XGBoost untuk Regresi & Klasifikasi; tangani *class imbalance* dan uji stabilitas `PV1`-`PV10` | Anggota 2 | Belum | **Siap langsung dikerjakan sekarang** (Task 1 sudah selesai; cukup `git pull` dan baca `data/processed/`). Simpan prediksi *out-of-fold* agar mudah dievaluasi oleh Anggota 4. |
+| 3 | Bangun arsitektur **PyTorch Tabular Residual MLP** (entity embeddings, BatchNorm, Dropout, weighted Huber/BCE loss) & jalankan klasterisasi **K-Means / GMM** (Silhouette + PCA/UMAP) | Anggota 3 | Belum | **Siap langsung dikerjakan paralel** memakai `pisa_idn_2022.parquet`, `splits.parquet`, dan `build_preprocessor()` dari `src/data_pipeline.py`. |
+| 4 | Bangun harness evaluasi terpadu (RMSE/MAE/R² + Bootstrap 95% CI, PR-AUC/ROC-AUC/Macro-F1, Slice Error Kota/Desa & `ESCS`), analisis **TreeSHAP** + simulasi kontrafaktual, serta aplikasi demo **Streamlit / Gradio** | Anggota 4 | Belum | **Kerangka evaluasi & UI bisa langsung dibuat sekarang**; integrasi akhir SHAP & perbandingan semua model menunggu output prediksi/model dari Task 2 dan Task 3. |
+| 5 | Susun slide Presentasi Final (implementasi, perbandingan metrik model, temuan SHAP & klaster) serta gladi resik demo & Q&A individu | Semua Anggota | Belum | **Menunggu Task 2, 3, dan 4 selesai** untuk mengisi angka evaluasi aktual dan tangkapan layar demo. |
 
 ---
 
-## 3. Rencana Struktur Repositori
+## 3. Temuan Awal EDA (Anggota 1 - Data Asli PISA 2022 Indonesia)
+
+Hasil verifikasi langsung dari `data/processed/pisa_idn_2022.parquet` (`n = 13.439` siswa, `410` sekolah, berbobot `W_FSTUWT`):
+- **Skor rata-rata berbobot (PV1):** Matematika **`365.6`** (`81.8%` di bawah Level 2), Membaca **`358.7`** (`74.7%` di bawah Level 2), Sains **`382.0`** (`66.2%` di bawah Level 2).
+- **Distraksi gawai di kelas (`ST273Q06JA`):** Siswa yang terdistraksi gawai setiap pelajaran memiliki rata-rata Matematika **`344.8`**, tertinggal **`30.7` poin** dibanding siswa yang hanya sesekali terdistraksi (**`375.5`**).
+- **Kesenjangan ekonomi (`ESCS`):** Rata-rata Matematika kuartil ekonomi tertinggi Q4 (**`388.0`**) unggul **`36.2` poin** dari Q1 (**`351.8`**), namun tetap berada di bawah ambang Level 2 OECD (`420`).
+
+![Distribusi Skor OECD PISA 2022 Indonesia](docs/figures/eda_pisa2022_distributions.png)
+
+![Temuan Awal EDA: Distraksi Digital & Latar Ekonomi](docs/figures/eda_pisa2022_key_gaps.png)
+
+---
+
+## 4. Cara Pakai Dataset & Pipeline (Untuk Anggota 2, 3, dan 4)
+
+Dataset hasil olahan (`3.86 MB`) sudah tersedia langsung di repositori sehingga anggota lain tidak perlu mengunduh ulang arsip mentah 2 GB dari OECD:
+
+```python
+import json
+import pandas as pd
+from src.data_pipeline import build_preprocessor
+
+df = pd.read_parquet("data/processed/pisa_idn_2022.parquet")
+splits = pd.read_parquet("data/processed/splits.parquet")
+schema = json.loads(open("data/processed/feature_schema.json").read())
+
+features = schema["all_features"]
+w = df[schema["weight_column"]].to_numpy()
+y_reg = df["target_math"].to_numpy()      # Regresi (PV1MATH)
+y_cls = df["below_l2_math"].to_numpy()    # Klasifikasi (1 = di bawah Level 2)
+
+for fold in range(5):
+    tr_idx = splits["fold"] != fold
+    va_idx = splits["fold"] == fold
+    prep = build_preprocessor(schema, scale_numeric=True)
+    X_tr = prep.fit_transform(df.loc[tr_idx, features])
+    X_va = prep.transform(df.loc[va_idx, features])
+```
+
+## 5. Struktur Repositori
 
 ```text
 Machine-Learning-FP/
-├── README.md                 # Laporan sementara & dokumentasi utama proyek
-├── requirements.txt          # Daftar dependensi Python
-├── docs/                     # Proposal PDF & deck presentasi (Proposal & Final)
+├── README.md                                     # Laporan progres & panduan tim
+├── requirements.txt                              # Dependensi Python (.venv)
+├── .gitignore                                    # Mengabaikan .venv/ dan data/raw/
 ├── data/
-│   ├── raw/                  # File .sav OECD PISA (di-ignore Git karena ukuran besar)
-│   └── processed/            # Dataset bersih (.parquet) & indeks split GroupKFold
-├── src/
-│   ├── data_pipeline.py      # Parsing .sav, merge CNTSCHID, harmonisasi, GroupKFold
-│   ├── train_tabular.py      # Baseline, Random Forest, LightGBM, XGBoost
-│   ├── train_pytorch.py      # PyTorch Tabular Residual MLP
-│   ├── clustering.py         # K-Means / GMM, Silhouette, PCA / UMAP
-│   └── evaluate_shap.py      # Metrik terpadu, Bootstrap CI, Slice Analysis, SHAP
-└── app/
-    └── demo_app.py           # Aplikasi interaktif "What-If Policy Simulator" (Streamlit/Gradio)
+│   ├── raw/                                      # File .sav OECD PISA mentah (di-ignore Git)
+│   └── processed/
+│       ├── pisa_idn_2022.parquet                 # Dataset bersih Indonesia (13.439 x 56 fitur + target)
+│       ├── splits.parquet                        # Indeks 5-fold GroupKFold berbasis CNTSCHID
+│       └── feature_schema.json                   # Daftar fitur, target, cutoff, & missingness
+├── docs/
+│   └── figures/
+│       ├── eda_pisa2022_distributions.png        # Grafik distribusi skor & batas Level 2
+│       └── eda_pisa2022_key_gaps.png             # Grafik gap distraksi digital & kuartil ESCS
+└── src/
+    ├── data_pipeline.py                          # Pipeline Anggota 1 (parsing, merge, GroupKFold, preprocessor)
+    └── eda_member1.py                            # Skrip pembangkit grafik EDA Anggota 1
 ```
-
-## 4. Sumber Data & Pustaka Utama
-
-- **Dataset:** OECD PISA 2022 & PISA 2025 Public-Use Microdata ([oecd.org](https://www.oecd.org/en/data/datasets/pisa-2022-database.html)), ditambah seri historis 2000-2025 (`learningtower` / OECD) untuk konteks tren 25 tahun.
-- **Pustaka Python:** `pyreadstat`, `pandas`, `numpy`, `scikit-learn`, `lightgbm`, `xgboost`, `torch`, `shap`, `matplotlib`, `streamlit` / `gradio`.
