@@ -1,0 +1,14 @@
+# Virtual environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Raw OECD PISA archives (~2 GB uncompressed)
+data/raw/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
