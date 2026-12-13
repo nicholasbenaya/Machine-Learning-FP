@@ -1,0 +1,9 @@
+feature,label,posterior_mean,posterior_sd,ci_low_95,ci_high_95,prob_positive
+EDUSHORT,Kekurangan Fasilitas/Bahan Ajar (EDUSHORT),-8.529,0.642,-9.776,-7.267,0.0
+TEACHSUP,Dukungan Guru Matematika (TEACHSUP),0.404,0.524,-0.642,1.425,0.7853
+STAFFSHORT,Kekurangan Tenaga Pengajar (STAFFSHORT),0.588,0.628,-0.656,1.813,0.823
+ST273Q06JA,Bebas Distraksi Gawai Sendiri (4=Tdk Pernah),1.026,0.69,-0.33,2.34,0.93
+ST273Q07JA,Bebas Distraksi Gawai Teman (4=Tdk Pernah),2.671,0.687,1.348,4.002,1.0
+DISCLIM,Iklim Disiplin Kelas (DISCLIM),3.863,0.77,2.381,5.413,1.0
+ESCS,Status Ekonomi-Sosial (ESCS),8.115,0.724,6.692,9.527,1.0
+ICTRES,Sumber Daya TIK Rumah (ICTRES),15.335,0.721,13.916,16.758,1.0
