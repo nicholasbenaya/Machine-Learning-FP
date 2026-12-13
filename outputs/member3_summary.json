@@ -1,0 +1,47 @@
+{
+  "pytorch": {
+    "reg_rmse": 51.566,
+    "reg_sec": 43.91,
+    "cls_roc_auc": 0.8064,
+    "cls_pr_auc": 0.9432,
+    "cls_sec": 30.45
+  },
+  "gaussian_process": {
+    "n_schools": 410,
+    "rmse": 27.974,
+    "r2": 0.5961,
+    "coverage_95_pct": 94.15,
+    "train_sec": 10.72,
+    "note": "GP scales O(N^3); ideal for 410-school uncertainty quantification, infeasible for 13,439 student rows vs GBDT."
+  },
+  "clustering": {
+    "best_k": 3,
+    "best_silhouette": 0.1493,
+    "k_search": [
+      {
+        "k": 2,
+        "kmeans_sil": 0.1425,
+        "kmeans_dbi": 2.2338,
+        "gmm_sil": 0.1311
+      },
+      {
+        "k": 3,
+        "kmeans_sil": 0.1493,
+        "kmeans_dbi": 1.9323,
+        "gmm_sil": 0.1435
+      },
+      {
+        "k": 4,
+        "kmeans_sil": 0.1428,
+        "kmeans_dbi": 1.8187,
+        "gmm_sil": 0.1337
+      },
+      {
+        "k": 5,
+        "kmeans_sil": 0.1477,
+        "kmeans_dbi": 1.6897,
+        "gmm_sil": 0.113
+      }
+    ]
+  }
+}

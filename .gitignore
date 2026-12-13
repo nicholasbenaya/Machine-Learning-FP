@@ -8,6 +8,10 @@ __pycache__/
 # Raw OECD PISA archives (~2 GB uncompressed)
 data/raw/
 
+# Regenerable CPMK benchmark OOF dumps (Member 2's oof_*.csv remain tracked)
+outputs/preds/oof_reg_*.csv
+outputs/preds/oof_cls_*.csv
+
 # OS & editor files
 .DS_Store
 Thumbs.db
