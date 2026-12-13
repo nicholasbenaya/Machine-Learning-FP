@@ -1,0 +1,70 @@
+{
+  "best_reg_model": "lgbm",
+  "best_cls_model": "lgbm",
+  "tuned_params": {
+    "ridge": {
+      "reg": {
+        "alpha": 1000.0
+      },
+      "cls": {
+        "C": 0.003
+      }
+    },
+    "rf": {
+      "reg": {
+        "n_estimators": 180,
+        "max_depth": 10,
+        "min_samples_leaf": 20,
+        "max_features": 0.5
+      },
+      "cls": {
+        "n_estimators": 180,
+        "max_depth": 10,
+        "min_samples_leaf": 30,
+        "max_features": "sqrt"
+      }
+    },
+    "lgbm": {
+      "reg": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 80,
+        "subsample": 0.8,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 20.0
+      },
+      "cls": {
+        "n_estimators": 300,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 5,
+        "min_child_samples": 80,
+        "subsample": 0.8,
+        "colsample_bytree": 0.6,
+        "reg_lambda": 20.0
+      }
+    },
+    "xgb": {
+      "reg": {
+        "n_estimators": 250,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 60,
+        "subsample": 0.8,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 25.0
+      },
+      "cls": {
+        "n_estimators": 250,
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 60,
+        "subsample": 0.8,
+        "colsample_bytree": 0.5,
+        "reg_lambda": 25.0
+      }
+    }
+  }
+}
