@@ -1,0 +1,10 @@
+dimension,slice,n_students,weighted_rmse,weighted_mae,mean_bias
+Lokasi,Rural_Town,9895,48.67,38.3,0.34
+Lokasi,Urban,3544,51.85,40.6,-2.2
+Sektor Sekolah,Private_GovDep,2210,47.31,36.9,-0.33
+Sektor Sekolah,Private_Indep,2439,53.83,42.45,-4.22
+Sektor Sekolah,Public,8790,48.86,38.53,0.92
+Kuartil ESCS,Q1_Low,3360,45.41,35.89,1.99
+Kuartil ESCS,Q2,3428,47.36,37.28,0.57
+Kuartil ESCS,Q3,3291,49.5,38.94,1.71
+Kuartil ESCS,Q4_High,3360,55.23,43.55,-5.25

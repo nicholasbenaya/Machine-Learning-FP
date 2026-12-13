@@ -1,0 +1,30 @@
+{
+  "best_k": 3,
+  "best_silhouette": 0.1493,
+  "k_search": [
+    {
+      "k": 2,
+      "kmeans_sil": 0.1425,
+      "kmeans_dbi": 2.2338,
+      "gmm_sil": 0.1311
+    },
+    {
+      "k": 3,
+      "kmeans_sil": 0.1493,
+      "kmeans_dbi": 1.9323,
+      "gmm_sil": 0.1435
+    },
+    {
+      "k": 4,
+      "kmeans_sil": 0.1428,
+      "kmeans_dbi": 1.8187,
+      "gmm_sil": 0.1337
+    },
+    {
+      "k": 5,
+      "kmeans_sil": 0.1477,
+      "kmeans_dbi": 1.6897,
+      "gmm_sil": 0.113
+    }
+  ]
+}
