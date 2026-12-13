@@ -1,0 +1,10 @@
+model,cpmk_label,roc_auc,pr_auc,macro_f1,train_sec
+lightgbm_bayesopt,CPMK-2+3: LightGBM (BayesOpt),0.7993,0.9445,0.6839,9.13
+lightgbm_default,CPMK-3: LightGBM (Default),0.7937,0.9427,0.6816,7.55
+pytorch_mlp,CPMK-4: PyTorch Residual MLP,0.7922,0.9416,0.6807,39.54
+random_forest,CPMK-3: Random Forest,0.7878,0.9394,0.6712,9.52
+logistic_regression,CPMK-1: Logistic Regression,0.7875,0.9409,0.6779,3.84
+xgboost_default,CPMK-3: XGBoost (Default),0.7747,0.9357,0.6698,6.18
+gaussian_nb,CPMK-1: Gaussian Naive Bayes,0.7276,0.9139,0.4076,2.85
+decision_tree,CPMK-3: Decision Tree,0.7187,0.9132,0.6376,3.82
+dummy_majority,Baseline (Majority Class),0.5,0.8243,0.4518,2.02

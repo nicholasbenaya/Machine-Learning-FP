@@ -1,0 +1,7 @@
+{
+  "n_schools": 829,
+  "rmse": 29.39,
+  "r2": 0.5512,
+  "coverage_95_pct": 94.1,
+  "train_sec": 24.08
+}

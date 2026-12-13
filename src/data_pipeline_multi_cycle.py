@@ -43,7 +43,7 @@ from data_pipeline import (
 
 CYCLES = {
     2022: ("CY08MSP_STU_QQQ", "CY08MSP_SCH_QQQ"),
-    2025: ("CY09MSP_STU_QQQ", "CY09MSP_SCH_QQQ"),
+    2025: ("CY09_MS_STU_PUF", "CY09_MS_SCH_PUF"),
 }
 
 

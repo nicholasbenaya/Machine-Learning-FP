@@ -1,0 +1,9 @@
+model,cpmk_label,weighted_rmse,weighted_mae,weighted_r2,train_sec
+lightgbm_bayesopt,CPMK-2+3: LightGBM (BayesOpt),50.02,39.51,0.328,13.25
+lightgbm_default,CPMK-3: LightGBM (Default),50.44,39.94,0.3166,8.44
+pytorch_mlp,CPMK-4: PyTorch Residual MLP,50.54,39.98,0.3138,67.06
+random_forest,CPMK-3: Random Forest,51.91,40.99,0.2762,22.73
+ridge,CPMK-1: Ridge Regression,52.08,41.21,0.2714,3.58
+xgboost_default,CPMK-3: XGBoost (Default),53.36,42.22,0.2353,6.36
+decision_tree,CPMK-3: Decision Tree,55.37,43.69,0.1764,5.8
+dummy_mean,Baseline (Weighted Mean),61.04,48.2,-0.0007,2.66

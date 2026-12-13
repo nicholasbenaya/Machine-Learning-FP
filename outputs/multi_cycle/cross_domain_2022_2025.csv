@@ -1,0 +1,4 @@
+domain,weighted_rmse,weighted_r2,roc_auc,pr_auc
+Math,50.02,0.328,0.7993,0.9445
+Reading,57.6,0.3768,0.7981,0.9099
+Science,56.55,0.328,0.7709,0.8518

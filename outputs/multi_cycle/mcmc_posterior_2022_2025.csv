@@ -1,0 +1,9 @@
+feature,label,posterior_mean,ci_low_95,ci_high_95
+EDUSHORT,Kekurangan Fasilitas Sekolah (EDUSHORT),-8.39,-9.25,-7.53
+ST322Q06JA,Tekanan Online/Balas Pesan di Kelas,-6.88,-7.58,-6.18
+cycle,Efek Siklus (2025 vs 2022),-2.5,-3.22,-1.78
+TEACHSUP,Dukungan Guru (TEACHSUP),-0.12,-0.81,0.57
+STAFFSHORT,Kekurangan Guru (STAFFSHORT),0.36,-0.44,1.2
+ICTRES,Sumber Daya TIK Rumah (ICTRES),8.46,7.46,9.4
+ESCS,Status Ekonomi-Sosial (ESCS),13.0,12.03,13.94
+ST322Q01JA,Matikan Notifikasi Medsos di Kelas,14.45,13.75,15.13
