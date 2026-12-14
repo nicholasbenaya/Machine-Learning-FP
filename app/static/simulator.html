@@ -5,30 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PISA Indonesia Policy Simulator</title>
 <style>
-/* Unified Monochrome Obsidian + Alabaster + Single Crimson Accent
-   Strict Concentric Radii: Outer 24px -> Inner Box 14px -> Control 10px */
+/* Apple HIG Liquid Glass + Emil Kowalski Design-Engineering Tokens
+   Concentric Radii: Outer Glass Card 24px -> Inner Recessed Tile/Track 14px -> Control 10px */
 :root {
-  --bg: #F3F4F6;
-  --surface: #FFFFFF;
-  --recess: #F3F4F6;
-  --obsidian: #111318;
-  --obsidian-recess: #1A1E27;
-  --ink: #111318;
-  --slate: #4B5563;
-  --muted: #6B7280;
-  --muted-dk: #9CA3AF;
-  --rule: #E5E7EB;
-  --rule-dk: rgba(255, 255, 255, 0.09);
-  --accent: #B81D24;
-  --accent-dk: #E0464F;
-  --accent-glow: rgba(224, 70, 79, 0.20);
+  --canvas-base: #ECEFF4;
+  --glass-light: rgba(255, 255, 255, 0.72);
+  --glass-light-border: rgba(255, 255, 255, 0.82);
+  --glass-dark: rgba(18, 20, 26, 0.80);
+  --glass-dark-border: rgba(255, 255, 255, 0.14);
+  --recess-light: rgba(15, 23, 42, 0.048);
+  --recess-dark: rgba(255, 255, 255, 0.06);
+  --ink: #0F172A;
+  --slate: #475569;
+  --muted: #64748B;
+  --muted-dk: rgba(255, 255, 255, 0.64);
+  --rule: rgba(15, 23, 42, 0.08);
+  --rule-dk: rgba(255, 255, 255, 0.10);
+
+  /* Apple System Semantic Colors (dynamically updated by score state) */
+  --apple-red: #FF453A;
+  --apple-amber: #FF9F0A;
+  --apple-green: #30D158;
+  --mood: #FF453A;
+  --mood-glow: rgba(255, 69, 58, 0.24);
+  --mood-bg-orb: rgba(255, 69, 58, 0.12);
+
+  /* Concentric Radii */
   --r-card: 24px;
   --r-track: 14px;
   --r-item: 10px;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
-  --mono: Consolas, "SFMono-Regular", monospace;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Apple Optical System Typography + Emil Kowalski Easing */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,63 +49,72 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
-  background-color: var(--bg);
+  background-color: var(--canvas-base);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
+/* Soft studio-lit mesh wallpaper behind Liquid Glass surfaces so backdrop blur refracts real depth */
 body {
-  background-image: radial-gradient(rgba(17, 19, 24, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+  position: relative;
   min-height: 100vh;
+  background:
+    radial-gradient(ellipse 65% 55% at 14% 12%, rgba(255, 255, 255, 0.95) 0%, rgba(236, 239, 244, 0) 65%),
+    radial-gradient(ellipse 55% 60% at 88% 18%, var(--mood-bg-orb) 0%, rgba(236, 239, 244, 0) 68%),
+    radial-gradient(ellipse 60% 55% at 75% 88%, rgba(148, 163, 184, 0.24) 0%, rgba(236, 239, 244, 0) 70%),
+    linear-gradient(160deg, #F4F6FA 0%, #E7ECF3 52%, #DFE6F0 100%);
+  transition: background 450ms var(--ease-out);
 }
 
 .shell {
-  max-width: 1280px;
+  max-width: 1260px;
   margin: 0 auto;
   padding: 28px 36px 40px 36px;
 }
 
-/* Top Bar */
+/* Top Bar: clean, floating glass pill switcher */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 22px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--rule);
+  margin-bottom: 22px;
 }
 
 .brand { min-width: 0; }
 
 .brand h1 {
-  font-family: var(--serif);
-  font-size: clamp(1.45rem, 2.3vw, 2.0rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   margin: 0;
   color: var(--ink);
 }
 
 .brand-meta {
-  font-family: var(--mono);
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  letter-spacing: 0.01em;
   color: var(--muted);
   margin-top: 6px;
 }
 
-/* Concentric dataset switcher: outer 14px, padding 4px -> inner 10px */
+/* Floating Liquid Glass Mode Switcher (Concentric: 14px outer, 4px pad -> 10px inner) */
 .mode-switch {
   display: inline-flex;
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--glass-light);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--glass-light-border);
   padding: 4px;
   border-radius: var(--r-track);
   gap: 4px;
-  box-shadow: 0 2px 10px rgba(17, 19, 24, 0.04);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .mode-btn {
@@ -102,52 +123,58 @@ body {
   padding: 9px 18px;
   border-radius: var(--r-item);
   cursor: pointer;
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: 0.84rem;
   font-weight: 600;
   color: var(--slate);
-  transition: color 200ms var(--ease), background-color 220ms var(--ease), transform 140ms var(--ease);
+  transition: color 180ms var(--ease-out), background-color 200ms var(--ease-out), transform 110ms var(--ease-out);
 }
 
 .mode-btn:hover { color: var(--ink); }
 .mode-btn:active { transform: scale(0.97); }
 .mode-btn.active {
-  background: var(--obsidian);
+  background: var(--ink);
   color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
 }
 .mode-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-/* Equal-height stretched 2-column studio grid */
+/* Equal-height stretched studio grid */
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 28px;
+  gap: 26px;
   align-items: stretch;
 }
 
-/* Left Panel: Outer radius 24px, padding 24px */
+/* Left Panel: Regular Frosted Glass (24px outer radius, bright specular top edge) */
 .controls-panel {
   min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--rule);
+  background: var(--glass-light);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--glass-light-border);
   border-radius: var(--r-card);
   padding: 24px 26px;
-  box-shadow: 0 14px 40px rgba(17, 19, 24, 0.045);
+  box-shadow:
+    0 20px 50px rgba(15, 23, 42, 0.07),
+    0 2px 8px rgba(15, 23, 42, 0.03),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* Concentric preset track: outer 14px, padding 4px -> inner 10px */
+/* Concentric Preset Segmented Track (No nested glass! Solid subtle recess) */
 .preset-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
-  background: var(--recess);
+  background: var(--recess-light);
   border-radius: var(--r-track);
   margin-bottom: 18px;
 }
@@ -156,38 +183,32 @@ body {
   appearance: none;
   background: transparent;
   color: var(--slate);
-  border: 1px solid transparent;
+  border: none;
   border-radius: var(--r-item);
   padding: 10px 8px;
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: transform 160ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease);
+  transition: transform 110ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .preset-btn:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.72);
-  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.65);
 }
 
 .preset-btn:active { transform: scale(0.97); }
 
 .preset-btn.active {
-  background: var(--obsidian);
-  color: #FFFFFF;
-  box-shadow: 0 4px 12px rgba(17, 19, 24, 0.16);
-}
-
-.preset-btn.accent-pill.active {
-  background: var(--accent);
-  box-shadow: 0 4px 14px rgba(184, 29, 36, 0.28);
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.09), 0 0.5px 1px rgba(15, 23, 42, 0.06);
 }
 
 .preset-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
@@ -208,35 +229,37 @@ body {
 }
 
 .ctrl-title {
-  font-size: 0.91rem;
+  font-size: 0.90rem;
   font-weight: 600;
   color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 .ctrl-code {
-  font-family: var(--mono);
-  font-size: 0.73rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   color: var(--muted);
   margin-left: 6px;
   font-weight: 400;
 }
 
 .ctrl-val {
-  font-family: var(--mono);
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+  font-weight: 600;
   color: var(--ink);
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Concentric segmented track: outer 14px, padding 4px -> inner 10px */
+/* Concentric Segmented Controls (Apple macOS/iOS tactile pill track) */
 .seg-group {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
   padding: 4px;
-  background: var(--recess);
+  background: var(--recess-light);
   border-radius: var(--r-track);
 }
 
@@ -246,37 +269,32 @@ body {
   color: var(--slate);
   border-radius: var(--r-item);
   padding: 8px 4px;
-  font-family: var(--sans);
+  font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 140ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease);
+  transition: transform 100ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .seg-btn:hover {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.65);
   color: var(--ink);
 }
 
 .seg-btn:active { transform: scale(0.96); }
 
 .seg-btn.active {
-  background: var(--obsidian);
-  color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.14);
-}
-
-.seg-btn.active.highlight {
-  background: var(--accent);
-  box-shadow: 0 2px 10px rgba(184, 29, 36, 0.26);
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.10), 0 0.5px 1px rgba(15, 23, 42, 0.06);
 }
 
 .seg-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
 
-/* Precision Sliders */
+/* Precision Apple-style Sliders */
 .slider-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -293,7 +311,7 @@ input[type="range"] {
   width: 100%;
   height: 6px;
   border-radius: 999px;
-  background: #E2E5EA;
+  background: rgba(15, 23, 42, 0.11);
   outline: none;
   cursor: pointer;
 }
@@ -301,27 +319,26 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--obsidian);
-  border: 2.5px solid #FFFFFF;
-  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.25);
-  transition: transform 160ms var(--ease), background-color 180ms var(--ease);
+  background: #FFFFFF;
+  border: 0.5px solid rgba(15, 23, 42, 0.16);
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.22), 0 0.5px 1.5px rgba(15, 23, 42, 0.12);
+  transition: transform 140ms var(--ease-out), box-shadow 160ms var(--ease-out);
 }
 
 input[type="range"]:hover::-webkit-slider-thumb {
-  transform: scale(1.18);
-  background: var(--accent);
+  transform: scale(1.12);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.26);
 }
 
 input[type="range"]:active::-webkit-slider-thumb {
-  transform: scale(1.26);
-  background: var(--accent);
+  transform: scale(1.22);
 }
 
 input[type="range"]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 
@@ -333,32 +350,37 @@ input[type="range"]:focus-visible {
   margin-top: 5px;
 }
 
-/* Right Panel: Equal-height Obsidian Stage, concentric radius 24px, centered rhythm */
+/* Right Panel: Dark Regular Liquid Glass Stage with Dynamic Red / Amber / Green Semantic Glow */
 .stage {
   min-width: 0;
   position: relative;
-  background: var(--obsidian);
+  background: var(--glass-dark);
+  -webkit-backdrop-filter: blur(32px) saturate(160%);
+  backdrop-filter: blur(32px) saturate(160%);
   color: #FFFFFF;
   border-radius: var(--r-card);
   padding: 28px 30px;
   overflow: hidden;
-  border: 1px solid var(--rule-dk);
-  box-shadow: 0 22px 54px rgba(17, 19, 24, 0.18);
+  border: 1px solid var(--glass-dark-border);
+  box-shadow:
+    0 26px 60px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
   display: flex;
   flex-direction: column;
 }
 
+/* Living semantic ambient light inside the dark frosted stage */
 .stage::before {
   content: "";
   position: absolute;
-  top: -100px;
-  right: -90px;
-  width: 360px;
-  height: 360px;
+  top: -110px;
+  right: -95px;
+  width: 390px;
+  height: 390px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(17, 19, 24, 0) 70%);
+  background: radial-gradient(circle, var(--mood-glow) 0%, rgba(18, 20, 26, 0) 70%);
   pointer-events: none;
-  transition: opacity 420ms var(--ease);
+  transition: background 450ms var(--ease-out);
 }
 
 .stage-inner {
@@ -380,60 +402,50 @@ input[type="range"]:focus-visible {
 
 .stage-caption {
   font-size: 0.88rem;
+  font-weight: 500;
   color: var(--muted-dk);
 }
 
-/* Concentric status pill */
+/* Dynamic Semantic Status Pill (Red -> Amber -> Green) */
 .live-pill {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
   padding: 6px 12px;
   border-radius: var(--r-item);
-  background: var(--obsidian-recess);
+  background: var(--recess-dark);
   border: 1px solid var(--rule-dk);
-  color: var(--accent-dk);
-  transition: color 320ms var(--ease), background-color 320ms var(--ease), border-color 320ms var(--ease);
+  color: var(--mood);
+  transition: color 300ms var(--ease-out), border-color 300ms var(--ease-out);
 }
 
-.live-pill.proficient {
-  background: #FFFFFF;
-  color: var(--obsidian);
-  border-color: #FFFFFF;
-}
-
-/* Vertically centered Hero Score Block */
-.hero-block {
-  padding: 10px 0 4px 0;
-}
+.hero-block { padding: 8px 0 2px 0; }
 
 .score-display {
-  font-family: var(--serif);
-  font-size: clamp(4.5rem, 6.2vw, 5.8rem);
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 6.4vw, 5.8rem);
   font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
   color: #FFFFFF;
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .score-delta {
-  font-family: var(--mono);
-  font-size: 0.94rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
   font-weight: 600;
   margin-top: 12px;
-  color: var(--accent-dk);
-  transition: color 300ms var(--ease);
+  color: var(--mood);
+  transition: color 300ms var(--ease-out);
 }
 
-.score-delta.positive { color: #FFFFFF; }
-
-/* Rounded Level 2 Gauge */
+/* Rounded Level 2 Gauge with smooth semantic color */
 .gauge-labels {
   display: flex;
   justify-content: space-between;
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--muted-dk);
   margin-bottom: 9px;
@@ -443,7 +455,7 @@ input[type="range"]:focus-visible {
   position: relative;
   height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.11);
   width: 100%;
 }
 
@@ -451,11 +463,9 @@ input[type="range"]:focus-visible {
   height: 100%;
   width: 50%;
   border-radius: 999px;
-  background: var(--accent-dk);
-  transition: width 420ms var(--ease), background-color 380ms var(--ease);
+  background: var(--mood);
+  transition: width 300ms var(--ease-out), background-color 350ms var(--ease-out);
 }
-
-.gauge-fill.proficient { background: #FFFFFF; }
 
 .gauge-cut {
   position: absolute;
@@ -467,7 +477,7 @@ input[type="range"]:focus-visible {
   left: 68.03%;
 }
 
-/* Dual secondary KPI strip */
+/* Concentric Inner Tiles (No nested blur — solid dark recess for sharp vibrancy contrast) */
 .kpi-strip {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -475,69 +485,93 @@ input[type="range"]:focus-visible {
 }
 
 .kpi-tile {
-  background: var(--obsidian-recess);
+  background: var(--recess-dark);
   border: 1px solid var(--rule-dk);
   border-radius: var(--r-track);
   padding: 16px 18px;
 }
 
 .kpi-num {
-  font-family: var(--serif);
+  font-family: var(--font-display);
   font-size: 2.0rem;
   font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.08;
   color: #FFFFFF;
   margin-top: 4px;
   font-variant-numeric: tabular-nums;
 }
 
-.kpi-num.accent { color: var(--accent-dk); }
+.kpi-num.accent {
+  color: var(--mood);
+  transition: color 300ms var(--ease-out);
+}
 
 .kpi-sub {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--muted-dk);
   margin-top: 4px;
 }
 
-/* Concentric inner verdict surface: radius 14px matching kpi-tiles */
 .verdict {
-  background: var(--obsidian-recess);
+  background: var(--recess-dark);
   border: 1px solid var(--rule-dk);
   border-radius: var(--r-track);
   padding: 16px 18px;
   font-size: 0.90rem;
   line-height: 1.48;
-  color: #D1D5DB;
+  color: rgba(255, 255, 255, 0.80);
 }
 
 .verdict strong { color: #FFFFFF; }
 
 .stage-foot {
-  font-family: var(--mono);
+  font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--muted-dk);
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 6px;
+  padding-top: 8px;
   border-top: 1px solid var(--rule-dk);
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* Apple Materialize entrance (subtle scale 0.985 + opacity, under 300ms per Emil Kowalski) */
+@keyframes materialize {
+  from { opacity: 0; transform: scale(0.985) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 .controls-panel, .stage {
-  animation: fadeUp 440ms var(--ease) both;
+  animation: materialize 280ms var(--ease-out) both;
 }
-.stage { animation-delay: 70ms; }
+.stage { animation-delay: 50ms; }
 
+/* Apple Accessibility Signals: Reduced Motion, Reduced Transparency, High Contrast */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 120ms !important;
+    transform: none !important;
   }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .mode-switch, .controls-panel {
+    background: #FFFFFF;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .stage {
+    background: #12141A;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .controls-panel, .mode-switch { background: #FFFFFF; border-color: #0F172A; }
+  .stage { background: #0B0D12; border-color: rgba(255, 255, 255, 0.45); }
 }
 
 @media (max-width: 960px) {
@@ -572,7 +606,7 @@ input[type="range"]:focus-visible {
           <button class="preset-btn active" data-preset="median" type="button">Median Student</button>
           <button class="preset-btn" data-preset="hardware" type="button">Hardware Only</button>
           <button class="preset-btn" data-preset="distracted" type="button">Distracted Class</button>
-          <button class="preset-btn accent-pill" data-preset="focus" type="button">Digital Focus</button>
+          <button class="preset-btn" data-preset="focus" type="button">Digital Focus</button>
         </div>
 
         <div class="control-group" id="cycleGroup" style="display:none">
@@ -712,58 +746,105 @@ const STATE = {
   config: null,
   mode: null,
   values: {},
-  displayScore: 378.5,
-  displayRisk: 42.0,
-  animFrame: null,
+  // Interruptible critically damped spring state (Apple WWDC Fluid Interfaces §3-4)
+  scoreCur: 378.5, scoreVel: 0, scoreTgt: 378.5,
+  riskCur: 42.0,   riskVel: 0,  riskTgt: 42.0,
+  lastTs: 0,
+  rafId: null,
   timer: null,
 };
 
 const FREQ_LABELS = ["1 Never", "2 Rarely", "3 Sometimes", "4 Often", "5 Always"];
+const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function updateSliderFill(inp) {
   const min = Number(inp.min), max = Number(inp.max), val = Number(inp.value);
   const pct = ((val - min) / (max - min)) * 100;
-  inp.style.background = `linear-gradient(to right, #111318 0%, #111318 ${pct}%, #E2E5EA ${pct}%, #E2E5EA 100%)`;
+  inp.style.background = `linear-gradient(to right, #0F172A 0%, #0F172A ${pct}%, rgba(15, 23, 42, 0.11) ${pct}%, rgba(15, 23, 42, 0.11) 100%)`;
 }
 
-function setStatusState(score, delta) {
+/* Apple Semantic Mood Progression: Red (<390) -> Amber/Yellow (390-420) -> Green (>=420.07) */
+function setMood(score) {
+  const root = document.documentElement;
   const pill = document.getElementById("statusPill");
-  const fill = document.getElementById("gaugeFill");
-  const deltaEl = document.getElementById("scoreDelta");
-  const isPass = score >= 420.07;
-
-  pill.classList.toggle("proficient", isPass);
-  fill.classList.toggle("proficient", isPass);
-  deltaEl.classList.toggle("positive", delta >= 0.05 || isPass);
-  pill.textContent = isPass ? "Proficient (>= L2)" : (score >= 390.0 ? "Approaching L2" : "Below Level 2");
-}
-
-function animateNumbers(targetScore, targetRisk) {
-  if (STATE.animFrame) cancelAnimationFrame(STATE.animFrame);
-  const startScore = STATE.displayScore;
-  const startRisk = STATE.displayRisk;
-  const t0 = performance.now();
-  const dur = 360;
-
-  function step(now) {
-    const p = Math.min(1, (now - t0) / dur);
-    const ease = 1 - Math.pow(1 - p, 3);
-    STATE.displayScore = startScore + (targetScore - startScore) * ease;
-    STATE.displayRisk = startRisk + (targetRisk - startRisk) * ease;
-    document.getElementById("scoreNum").textContent = STATE.displayScore.toFixed(1);
-    document.getElementById("riskNum").textContent = STATE.displayRisk.toFixed(1) + "%";
-    if (p < 1) STATE.animFrame = requestAnimationFrame(step);
+  if (score >= 420.07) {
+    root.style.setProperty("--mood", "#30D158");
+    root.style.setProperty("--mood-glow", "rgba(48, 209, 88, 0.28)");
+    root.style.setProperty("--mood-bg-orb", "rgba(48, 209, 88, 0.15)");
+    pill.textContent = "Proficient (>= L2)";
+  } else if (score >= 390.0) {
+    root.style.setProperty("--mood", "#FF9F0A");
+    root.style.setProperty("--mood-glow", "rgba(255, 159, 10, 0.28)");
+    root.style.setProperty("--mood-bg-orb", "rgba(255, 159, 10, 0.14)");
+    pill.textContent = "Approaching L2";
+  } else {
+    root.style.setProperty("--mood", "#FF453A");
+    root.style.setProperty("--mood-glow", "rgba(255, 69, 58, 0.26)");
+    root.style.setProperty("--mood-bg-orb", "rgba(255, 69, 58, 0.12)");
+    pill.textContent = "Below Level 2";
   }
-  STATE.animFrame = requestAnimationFrame(step);
 }
 
-function buildSegmented(containerId, key, options, labels, highlightHigh = false) {
+/* Critically damped spring (damping ratio = 1.0) — always interrupts cleanly from current value */
+function springTo(targetScore, targetRisk) {
+  STATE.scoreTgt = targetScore;
+  STATE.riskTgt = targetRisk;
+  if (REDUCED_MOTION) {
+    STATE.scoreCur = targetScore;
+    STATE.riskCur = targetRisk;
+    document.getElementById("scoreNum").textContent = targetScore.toFixed(1);
+    document.getElementById("riskNum").textContent = targetRisk.toFixed(1) + "%";
+    return;
+  }
+  if (!STATE.rafId) {
+    STATE.lastTs = performance.now();
+    STATE.rafId = requestAnimationFrame(tickSpring);
+  }
+}
+
+function tickSpring(now) {
+  const dt = Math.min(0.05, (now - STATE.lastTs) / 1000);
+  STATE.lastTs = now;
+  const k = 190.0;
+  const c = 2.0 * Math.sqrt(k); // critically damped: smooth settle, zero bounce
+
+  const axS = k * (STATE.scoreTgt - STATE.scoreCur) - c * STATE.scoreVel;
+  STATE.scoreVel += axS * dt;
+  STATE.scoreCur += STATE.scoreVel * dt;
+
+  const axR = k * (STATE.riskTgt - STATE.riskCur) - c * STATE.riskVel;
+  STATE.riskVel += axR * dt;
+  STATE.riskCur += STATE.riskVel * dt;
+
+  document.getElementById("scoreNum").textContent = STATE.scoreCur.toFixed(1);
+  document.getElementById("riskNum").textContent = STATE.riskCur.toFixed(1) + "%";
+
+  const done =
+    Math.abs(STATE.scoreTgt - STATE.scoreCur) < 0.03 &&
+    Math.abs(STATE.scoreVel) < 0.05 &&
+    Math.abs(STATE.riskTgt - STATE.riskCur) < 0.03 &&
+    Math.abs(STATE.riskVel) < 0.05;
+
+  if (done) {
+    STATE.scoreCur = STATE.scoreTgt;
+    STATE.riskCur = STATE.riskTgt;
+    STATE.scoreVel = 0;
+    STATE.riskVel = 0;
+    document.getElementById("scoreNum").textContent = STATE.scoreTgt.toFixed(1);
+    document.getElementById("riskNum").textContent = STATE.riskTgt.toFixed(1) + "%";
+    STATE.rafId = null;
+  } else {
+    STATE.rafId = requestAnimationFrame(tickSpring);
+  }
+}
+
+function buildSegmented(containerId, key, options, labels) {
   const wrap = document.getElementById(containerId);
   wrap.innerHTML = "";
   options.forEach((opt, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "seg-btn" + (highlightHigh && opt === options[options.length - 1] ? " highlight" : "");
+    btn.className = "seg-btn";
     btn.textContent = labels[i];
     btn.dataset.val = String(opt);
     btn.addEventListener("click", () => {
@@ -824,7 +905,7 @@ function applyPreset(name) {
   schedulePredict(0);
 }
 
-function schedulePredict(delay = 35) {
+function schedulePredict(delay = 25) {
   if (STATE.timer) clearTimeout(STATE.timer);
   STATE.timer = setTimeout(runPredict, delay);
 }
@@ -838,8 +919,8 @@ async function runPredict() {
   const data = await res.json();
   const meta = STATE.config.modes[STATE.mode];
 
-  setStatusState(data.score, data.delta_score);
-  animateNumbers(data.score, data.risk);
+  setMood(data.score);
+  springTo(data.score, data.risk);
 
   const signS = data.delta_score >= 0 ? "+" : "";
   const signR = data.delta_risk >= 0 ? "+" : "";
@@ -890,8 +971,8 @@ async function boot() {
   });
 
   buildSegmented("seg_cycle", "cycle", [2022, 2025], ["2022 Cycle", "2025 Cycle"]);
-  buildSegmented("seg_ST322Q01JA", "ST322Q01JA", [1, 2, 3, 4, 5], FREQ_LABELS, true);
-  buildSegmented("seg_ST322Q06JA", "ST322Q06JA", [1, 2, 3, 4, 5], FREQ_LABELS, false);
+  buildSegmented("seg_ST322Q01JA", "ST322Q01JA", [1, 2, 3, 4, 5], FREQ_LABELS);
+  buildSegmented("seg_ST322Q06JA", "ST322Q06JA", [1, 2, 3, 4, 5], FREQ_LABELS);
 
   document.querySelectorAll(".preset-btn").forEach(btn => {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
@@ -903,11 +984,25 @@ async function boot() {
       STATE.values[k] = Number(inp.value);
       clearPresetActive();
       syncControlsUI();
-      schedulePredict(25);
+      schedulePredict(20);
     });
   });
 
-  selectMode(STATE.config.default_mode);
+  // Allow URL query ?preset=focus or ?preset=green for visual verification of all 3 semantic states
+  const params = new URLSearchParams(window.location.search);
+  selectMode(params.get("mode") || STATE.config.default_mode);
+  const p = params.get("preset");
+  if (p === "focus" || p === "hardware" || p === "distracted") {
+    applyPreset(p);
+  } else if (p === "proficient") {
+    STATE.values.ST322Q01JA = 5;
+    STATE.values.ST322Q06JA = 1;
+    STATE.values.ESCS = 1.4;
+    STATE.values.EDUSHORT = -1.5;
+    clearPresetActive();
+    syncControlsUI();
+    schedulePredict(0);
+  }
 }
 
 boot();
