@@ -336,21 +336,10 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
 }
 
 .status-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   font-size: 0.90rem;
   font-weight: 700;
   color: var(--mood);
   transition: color 280ms var(--ease-out);
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--mood);
-  transition: background-color 280ms var(--ease-out);
 }
 
 .hero-block { padding: 4px 0; }
@@ -597,10 +586,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
     <aside class="result-col" id="resultStage" aria-live="polite">
       <div class="stage-top">
         <span class="stage-title">Predicted Math Score</span>
-        <span class="status-tag">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span id="statusPill">Below Level 2</span>
-        </span>
+        <span class="status-tag" id="statusPill">Below Level 2</span>
       </div>
 
       <div class="hero-block">
