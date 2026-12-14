@@ -3,35 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Indonesia's Education Paradox</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<title>PISA Indonesia Policy Simulator</title>
 <style>
-/* Clean Solid Bright Bone (#F6F4EE) + Bright Blue Accent (#1D63ED)
-   Zero gradients, zero background blobs, strict concentric radii (26px -> 16px -> 12px) */
+/* Hallmark & Design-Taste Tokens — Editorial Architectural Interactive Surface */
 :root {
-  --bone: #F6F4EE;
+  --paper: #F5F4F0;
   --surface: #FFFFFF;
-  --recess: #EFECE4;
-  --ink: #111318;
-  --slate: #4B525E;
-  --muted: #6E7582;
-  --border: #E4E0D5;
-  --blue: #1D63ED;
-  --blue-hover: #1552CB;
-  --blue-tint: #EAF1FF;
-
-  /* Crisp Semantic Score States (Red -> Amber -> Green) */
-  --mood: #DC2626;
-  --mood-tint: #FEE2E2;
-
-  --r-card: 26px;
-  --r-track: 16px;
-  --r-item: 12px;
-
-  --font: "Outfit", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --obsidian: #0D0F14;
+  --obsidian-2: #161A23;
+  --ink: #12151B;
+  --slate: #434B57;
+  --muted: #6C7480;
+  --muted-dk: #9BA3B0;
+  --rule: #E4E1D9;
+  --rule-dk: rgba(255, 255, 255, 0.11);
+  --accent: #C01E28;
+  --accent-bright: #E53E49;
+  --amber: #D97706;
+  --emerald: #10B981;
+  --mood: #E53E49;
+  --mood-glow: rgba(229, 62, 73, 0.24);
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: Consolas, "SFMono-Regular", monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -40,141 +35,165 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
-  background-color: var(--bone);
+  background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font);
+  font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
-body { min-height: 100vh; }
+/* Subtle architectural dot-grid paper background */
+body {
+  background-image: radial-gradient(rgba(18, 21, 27, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+  min-height: 100vh;
+}
 
 .shell {
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 36px 40px 48px 40px;
+  padding: 28px 36px 40px 36px;
 }
 
-/* Header: Oversized Bold Title + Clean Concentric Dataset Switcher */
+/* Top Bar: Minimal, zero eyebrow bloat */
 .topbar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 28px;
-  margin-bottom: 32px;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
 }
+
+.controls-panel, .stage, .brand { min-width: 0; }
 
 .brand h1 {
-  font-size: clamp(2.5rem, 4.3vw, 3.65rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 0.98;
+  font-family: var(--serif);
+  font-size: clamp(1.38rem, 2.4vw, 2.05rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
   margin: 0;
   color: var(--ink);
+  overflow-wrap: break-word;
 }
 
-/* Concentric Switcher (16px outer, 4px pad -> 12px inner) */
+.brand-meta {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Tactile sliding pill dataset switcher */
 .mode-switch {
+  position: relative;
   display: inline-flex;
-  flex-shrink: 0;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--rule);
   padding: 4px;
-  border-radius: var(--r-track);
-  gap: 4px;
-  box-shadow: 0 2px 10px rgba(17, 19, 24, 0.04);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(13, 15, 20, 0.04);
 }
 
 .mode-btn {
+  position: relative;
+  z-index: 1;
   border: none;
   background: transparent;
-  padding: 10px 20px;
-  border-radius: var(--r-item);
+  padding: 9px 18px;
+  border-radius: 999px;
   cursor: pointer;
-  font-family: var(--font);
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 600;
   color: var(--slate);
-  transition: color 160ms var(--ease-out), background-color 180ms var(--ease-out), transform 110ms var(--ease-out);
+  transition: color 240ms var(--ease), transform 140ms var(--ease), background-color 240ms var(--ease);
 }
 
 .mode-btn:hover { color: var(--ink); }
 .mode-btn:active { transform: scale(0.97); }
 .mode-btn.active {
-  background: var(--blue);
+  background: var(--obsidian);
   color: #FFFFFF;
 }
-.mode-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.mode-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
-/* Equal-height stretched 2-column layout */
+/* Main Asymmetric Studio Grid (54% controls / 46% obsidian live stage) */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-  gap: 28px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: start;
 }
 
-.card {
-  min-width: 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-card);
-  padding: 28px 30px;
-  box-shadow: 0 12px 32px rgba(17, 19, 24, 0.045);
-}
-
+/* Left Panel: Tactile Policy Studio */
 .controls-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 28px 30px 26px 30px;
+  box-shadow: 0 18px 48px rgba(13, 15, 20, 0.045);
 }
 
-/* Concentric Preset Track */
 .preset-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  background: var(--recess);
-  border-radius: var(--r-track);
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
 .preset-btn {
+  position: relative;
   appearance: none;
-  background: transparent;
-  color: var(--slate);
-  border: none;
-  border-radius: var(--r-item);
-  padding: 11px 8px;
-  font-family: var(--font);
-  font-size: 0.88rem;
-  font-weight: 700;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  padding: 11px 10px;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 110ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  text-align: center;
+  transition: transform 180ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
 }
 
 .preset-btn:hover {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.72);
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: 0 6px 16px rgba(13, 15, 20, 0.08);
 }
 
-.preset-btn:active { transform: scale(0.97); }
+.preset-btn:active {
+  transform: translateY(0) scale(0.97);
+}
 
 .preset-btn.active {
-  background: var(--blue);
+  background: var(--obsidian);
   color: #FFFFFF;
-  box-shadow: 0 3px 10px rgba(29, 99, 237, 0.24);
+  border-color: var(--obsidian);
+  box-shadow: 0 8px 20px rgba(13, 15, 20, 0.16);
 }
 
-.preset-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.preset-btn.accent-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.preset-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* Control groups */
 .control-group {
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
 }
 
-.control-group:first-child { border-top: none; padding-top: 0; }
+.control-group:first-of-type { border-top: none; padding-top: 4px; }
 
 .ctrl-head {
   display: flex;
@@ -185,77 +204,89 @@ body { min-height: 100vh; }
 }
 
 .ctrl-title {
-  font-size: 0.98rem;
-  font-weight: 700;
+  font-size: 0.93rem;
+  font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.01em;
+}
+
+.ctrl-code {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-left: 6px;
+  font-weight: 400;
 }
 
 .ctrl-val {
-  font-size: 0.90rem;
+  font-family: var(--mono);
+  font-size: 0.86rem;
   font-weight: 700;
-  color: var(--blue);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  color: var(--ink);
+  min-width: 58px;
+  text-align: right;
 }
 
-/* Concentric Segmented Steppers */
+/* Segmented tactile buttons for ordinal 1-5 & year selectors */
 .seg-group {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 4px;
-  padding: 4px;
-  background: var(--recess);
-  border-radius: var(--r-track);
+  grid-auto-columns: 1fr;
+  gap: 6px;
 }
 
 .seg-btn {
-  border: none;
-  background: transparent;
+  border: 1px solid var(--rule);
+  background: var(--paper);
   color: var(--slate);
-  border-radius: var(--r-item);
-  padding: 9px 4px;
-  font-family: var(--font);
-  font-size: 0.85rem;
-  font-weight: 700;
+  padding: 8px 4px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 100ms var(--ease-out), background-color 180ms var(--ease-out), color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+  transition: transform 140ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
 }
 
 .seg-btn:hover {
-  background: rgba(255, 255, 255, 0.75);
+  border-color: var(--ink);
   color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .seg-btn:active { transform: scale(0.96); }
 
 .seg-btn.active {
-  background: var(--surface);
-  color: var(--blue);
-  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.08);
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: #FFFFFF;
 }
 
-.seg-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.seg-btn.active.highlight {
+  background: var(--accent);
+  border-color: var(--accent);
+}
 
-/* Bold Clean Sliders */
+.seg-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Custom precision hairline range sliders */
 .slider-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 26px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
+  gap: 16px 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
 }
 
-.slider-item .ctrl-head { margin-bottom: 10px; }
+.slider-item .ctrl-head { margin-bottom: 8px; }
 
 input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--recess);
+  height: 4px;
+  background: #DCD9D0;
   outline: none;
   cursor: pointer;
 }
@@ -263,180 +294,223 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--surface);
-  border: 2.5px solid var(--blue);
-  box-shadow: 0 2px 8px rgba(29, 99, 237, 0.22);
-  transition: transform 140ms var(--ease-out), box-shadow 160ms var(--ease-out);
+  background: var(--obsidian);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(13, 15, 20, 0.25);
+  transition: transform 160ms var(--ease), background-color 180ms var(--ease);
 }
 
 input[type="range"]:hover::-webkit-slider-thumb {
-  transform: scale(1.14);
-  box-shadow: 0 4px 12px rgba(29, 99, 237, 0.32);
+  transform: scale(1.22);
+  background: var(--accent);
 }
 
-input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.22); }
-input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
-
-/* Right Panel: Clean Solid White Card matching Left Height, Concentric Bone Inner Tiles */
-.stage {
-  display: flex;
-  flex-direction: column;
+input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.3);
+  background: var(--accent);
 }
 
-.stage-inner {
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.slider-hint {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  height: 100%;
-  gap: 22px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 5px;
 }
+
+/* Right Panel: Dynamic Obsidian Stage with Living Mood Aura (zero AI left-stripe border) */
+.stage {
+  position: sticky;
+  top: 24px;
+  background: var(--obsidian);
+  color: #FFFFFF;
+  padding: 36px 36px 32px 36px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 28px 64px rgba(13, 15, 20, 0.22);
+}
+
+/* Ambient radial glow that shifts smoothly with student proficiency */
+.stage::before {
+  content: "";
+  position: absolute;
+  top: -110px;
+  right: -90px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--mood-glow) 0%, rgba(13, 15, 20, 0) 70%);
+  pointer-events: none;
+  transition: background 520ms var(--ease);
+}
+
+.stage-inner { position: relative; z-index: 1; }
 
 .stage-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  margin-bottom: 14px;
 }
 
-.stage-title {
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--slate);
+.stage-caption {
+  font-size: 0.88rem;
+  color: var(--muted-dk);
 }
 
 .live-pill {
-  font-size: 0.84rem;
-  font-weight: 700;
-  padding: 7px 14px;
-  border-radius: var(--r-item);
-  background: var(--mood-tint);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border: 1px solid var(--rule-dk);
   color: var(--mood);
-  transition: color 280ms var(--ease-out), background-color 280ms var(--ease-out);
+  transition: color 360ms var(--ease), border-color 360ms var(--ease);
 }
 
-.hero-block { padding: 8px 0 4px 0; }
-
 .score-display {
-  font-size: clamp(5.0rem, 7vw, 6.4rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(4.2rem, 6vw, 5.4rem);
+  font-weight: 700;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .score-delta {
-  font-size: 1.05rem;
+  font-family: var(--mono);
+  font-size: 0.96rem;
   font-weight: 700;
-  margin-top: 14px;
+  margin-top: 12px;
+  margin-bottom: 28px;
   color: var(--mood);
-  font-variant-numeric: tabular-nums;
-  transition: color 280ms var(--ease-out);
+  transition: color 360ms var(--ease);
 }
 
-/* Crisp Level 2 Gauge */
+/* Precision Gauge against OECD Level 2 (420.07) */
+.gauge { margin-bottom: 28px; }
+
 .gauge-labels {
   display: flex;
   justify-content: space-between;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 10px;
-  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted-dk);
+  margin-bottom: 8px;
 }
 
 .gauge-track {
   position: relative;
-  height: 12px;
-  border-radius: 999px;
-  background: var(--recess);
+  height: 8px;
+  background: rgba(255, 255, 255, 0.10);
   width: 100%;
 }
 
 .gauge-fill {
   height: 100%;
   width: 50%;
-  border-radius: 999px;
   background: var(--mood);
-  transition: width 280ms var(--ease-out), background-color 280ms var(--ease-out);
+  transition: width 420ms var(--ease), background-color 420ms var(--ease);
 }
 
 .gauge-cut {
   position: absolute;
-  top: -5px;
-  bottom: -5px;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--ink);
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  background: #FFFFFF;
   left: 68.03%;
 }
 
-/* Concentric Inner Tiles (16px radius, Bright Bone recess) */
+/* Dual secondary KPI strip */
 .kpi-strip {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
-}
-
-.kpi-tile {
-  background: var(--bone);
-  border: 1px solid var(--border);
-  border-radius: var(--r-track);
-  padding: 18px 20px;
-}
-
-.kpi-label {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--muted);
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid var(--rule-dk);
+  border-bottom: 1px solid var(--rule-dk);
+  margin-bottom: 22px;
 }
 
 .kpi-num {
-  font-size: 2.3rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.08;
-  color: var(--ink);
-  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 2.05rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FFFFFF;
   font-variant-numeric: tabular-nums;
 }
 
-.kpi-num.accent {
-  color: var(--mood);
-  transition: color 280ms var(--ease-out);
+.kpi-num.accent { color: var(--mood); transition: color 360ms var(--ease); }
+
+.kpi-sub {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted-dk);
+  margin-top: 5px;
 }
 
 .verdict {
-  background: var(--blue-tint);
-  border-radius: var(--r-track);
-  padding: 16px 20px;
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.35;
+  background: var(--obsidian-2);
+  border: 1px solid var(--rule-dk);
+  padding: 15px 17px;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: #E5E7EB;
+  margin-bottom: 18px;
 }
+
+.verdict strong { color: #FFFFFF; }
+
+.stage-foot {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted-dk);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Entrance animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.controls-panel, .stage {
+  animation: fadeUp 460ms var(--ease) both;
+}
+.stage { animation-delay: 80ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 100ms !important;
-    transform: none !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
 @media (max-width: 960px) {
-  .shell { padding: 20px 16px 32px 16px; }
-  .topbar { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .shell { padding: 18px 14px 32px 14px; width: 100%; max-width: 100%; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 12px; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .stage { order: -1; padding: 24px 20px; }
-  .controls-panel { padding: 22px 18px; }
+  .stage { position: static; order: -1; padding: 24px 18px; width: 100%; }
+  .controls-panel { padding: 20px 16px; width: 100%; }
   .preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slider-grid { grid-template-columns: minmax(0, 1fr); }
-  .kpi-strip { grid-template-columns: 1fr; }
+  .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg-btn { flex: 1 1 30%; font-size: 0.74rem; padding: 8px 6px; min-width: 0; }
+  .ctrl-head { flex-wrap: wrap; gap: 4px; }
+  .kpi-strip { grid-template-columns: 1fr; gap: 14px; }
+  .stage-foot { flex-direction: column; gap: 4px; }
 }
 </style>
 </head>
@@ -445,132 +519,144 @@ input[type="range"]:focus-visible { outline: 2px solid var(--blue); outline-offs
   <header class="topbar">
     <div class="brand">
       <h1>Indonesia's Education Paradox</h1>
+      <div class="brand-meta" id="modelMetrics">Loading verified LightGBM models...</div>
     </div>
     <nav class="mode-switch" id="modeSwitch" aria-label="Dataset selector"></nav>
   </header>
 
   <main class="workspace">
-    <section class="card controls-panel" aria-label="Policy controls">
-      <div>
-        <div class="preset-row" id="presetRow">
-          <button class="preset-btn active" data-preset="median" type="button">Median</button>
-          <button class="preset-btn" data-preset="hardware" type="button">Hardware</button>
-          <button class="preset-btn" data-preset="distracted" type="button">Distracted</button>
-          <button class="preset-btn" data-preset="focus" type="button">Focus</button>
-        </div>
+    <section class="controls-panel" aria-label="Policy controls">
+      <div class="preset-row" id="presetRow">
+        <button class="preset-btn active" data-preset="median" type="button">Median Student</button>
+        <button class="preset-btn" data-preset="hardware" type="button">Hardware Only</button>
+        <button class="preset-btn" data-preset="distracted" type="button">Distracted Class</button>
+        <button class="preset-btn accent-pill" data-preset="focus" type="button">Digital Focus</button>
+      </div>
 
-        <div class="control-group" id="cycleGroup" style="display:none" title="OECD PISA cycle year">
-          <div class="ctrl-head">
-            <span class="ctrl-title">PISA Cycle</span>
-            <span class="ctrl-val" id="val_cycle">2025</span>
-          </div>
-          <div class="seg-group" id="seg_cycle"></div>
+      <div class="control-group" id="cycleGroup" style="display:none">
+        <div class="ctrl-head">
+          <span class="ctrl-title">PISA Assessment Year <span class="ctrl-code">cycle</span></span>
+          <span class="ctrl-val" id="val_cycle">2025</span>
         </div>
+        <div class="seg-group" id="seg_cycle"></div>
+      </div>
 
-        <div class="control-group" title="OECD variable ST322Q01JA (#1 SHAP driver)">
-          <div class="ctrl-head">
-            <span class="ctrl-title">Mute class notifications</span>
-            <span class="ctrl-val" id="val_ST322Q01JA">4 Often</span>
-          </div>
-          <div class="seg-group" id="seg_ST322Q01JA"></div>
+      <div class="control-group">
+        <div class="ctrl-head">
+          <span class="ctrl-title">Turn off social notifications in class <span class="ctrl-code">ST322Q01JA (#1 Driver)</span></span>
+          <span class="ctrl-val" id="val_ST322Q01JA">4</span>
         </div>
+        <div class="seg-group" id="seg_ST322Q01JA"></div>
+      </div>
 
-        <div class="control-group" title="OECD variable ST322Q06JA">
-          <div class="ctrl-head">
-            <span class="ctrl-title">Class messaging pressure</span>
-            <span class="ctrl-val" id="val_ST322Q06JA">2 Rarely</span>
-          </div>
-          <div class="seg-group" id="seg_ST322Q06JA"></div>
+      <div class="control-group">
+        <div class="ctrl-head">
+          <span class="ctrl-title">Pressure to stay online &amp; reply in class <span class="ctrl-code">ST322Q06JA</span></span>
+          <span class="ctrl-val" id="val_ST322Q06JA">2</span>
         </div>
+        <div class="seg-group" id="seg_ST322Q06JA"></div>
       </div>
 
       <div class="slider-grid">
-        <div class="slider-item" title="OECD ICTRES: Home digital resources">
+        <div class="slider-item">
           <div class="ctrl-head">
-            <span class="ctrl-title">Home devices</span>
+            <span class="ctrl-title">Home digital devices <span class="ctrl-code">ICTRES</span></span>
             <span class="ctrl-val" id="val_ICTRES">-1.7</span>
           </div>
           <input type="range" id="in_ICTRES" min="-3.0" max="2.0" step="0.1" value="-1.7">
+          <div class="slider-hint"><span>Basic</span><span>High access</span></div>
         </div>
 
-        <div class="slider-item" title="OECD ESCS: Socioeconomic status">
+        <div class="slider-item">
           <div class="ctrl-head">
-            <span class="ctrl-title">Family income</span>
+            <span class="ctrl-title">Family economic status <span class="ctrl-code">ESCS</span></span>
             <span class="ctrl-val" id="val_ESCS">-1.5</span>
           </div>
           <input type="range" id="in_ESCS" min="-3.5" max="1.5" step="0.1" value="-1.5">
+          <div class="slider-hint"><span>Low income</span><span>High income</span></div>
         </div>
 
-        <div class="slider-item" title="OECD EDUSHORT: School material shortage (lower is better)">
+        <div class="slider-item">
           <div class="ctrl-head">
-            <span class="ctrl-title">School shortage</span>
+            <span class="ctrl-title">School tool shortage <span class="ctrl-code">EDUSHORT</span></span>
             <span class="ctrl-val" id="val_EDUSHORT">0.1</span>
           </div>
           <input type="range" id="in_EDUSHORT" min="-2.0" max="2.5" step="0.1" value="0.1">
+          <div class="slider-hint"><span>Well-equipped</span><span>Severe shortage</span></div>
         </div>
 
-        <div class="slider-item" title="OECD TEACHSUP: Teacher support">
+        <div class="slider-item">
           <div class="ctrl-head">
-            <span class="ctrl-title">Teacher support</span>
-            <span class="ctrl-val" id="val_TEACHSUP">0.3</span>
+            <span class="ctrl-title">Teacher support <span class="ctrl-code">TEACHSUP</span></span>
+            <span class="ctrl-val" id="val_TEACHSUP">0.2</span>
           </div>
-          <input type="range" id="in_TEACHSUP" min="-2.5" max="2.0" step="0.1" value="0.3">
+          <input type="range" id="in_TEACHSUP" min="-2.5" max="2.0" step="0.1" value="0.2">
+          <div class="slider-hint"><span>Low support</span><span>High support</span></div>
         </div>
 
-        <div class="slider-item" title="OECD ST255Q01JA: Books at home (1=0-10, 6=>500)">
+        <div class="slider-item">
           <div class="ctrl-head">
-            <span class="ctrl-title">Home books</span>
-            <span class="ctrl-val" id="val_ST255Q01JA">3 / 6</span>
+            <span class="ctrl-title">Books at home <span class="ctrl-code">ST255Q01JA</span></span>
+            <span class="ctrl-val" id="val_ST255Q01JA">3</span>
           </div>
           <input type="range" id="in_ST255Q01JA" min="1" max="6" step="1" value="3">
+          <div class="slider-hint"><span>0-10 books</span><span>&gt;500 books</span></div>
         </div>
 
-        <div class="slider-item" id="wrap_DISCLIM" style="display:none" title="OECD DISCLIM: Classroom disciplinary climate">
+        <div class="slider-item" id="wrap_DISCLIM" style="display:none">
           <div class="ctrl-head">
-            <span class="ctrl-title">Class discipline</span>
+            <span class="ctrl-title">Classroom discipline <span class="ctrl-code">DISCLIM</span></span>
             <span class="ctrl-val" id="val_DISCLIM">-0.1</span>
           </div>
           <input type="range" id="in_DISCLIM" min="-2.5" max="2.0" step="0.1" value="-0.1">
+          <div class="slider-hint"><span>Disruptive</span><span>Orderly</span></div>
         </div>
       </div>
     </section>
 
-    <aside class="card stage" id="resultStage" aria-live="polite">
+    <aside class="stage" id="resultStage" aria-live="polite">
       <div class="stage-inner">
         <div class="stage-top">
-          <span class="stage-title">Predicted Math Score</span>
+          <span class="stage-caption">Predicted PISA Math Score</span>
           <span class="live-pill" id="statusPill">Below Level 2</span>
         </div>
 
-        <div class="hero-block">
-          <div class="score-display" id="scoreNum">378.5</div>
-          <div class="score-delta" id="scoreDelta">+0.0 pts vs. median</div>
-        </div>
+        <div class="score-display" id="scoreNum">378.5</div>
+        <div class="score-delta" id="scoreDelta">+0.0 pts vs. Indonesian median</div>
 
-        <div>
+        <div class="gauge">
           <div class="gauge-labels">
             <span>250</span>
-            <span>Level 2 (420)</span>
+            <span>OECD Level 2 (420.07)</span>
             <span>500</span>
           </div>
           <div class="gauge-track">
             <div class="gauge-fill" id="gaugeFill"></div>
-            <div class="gauge-cut" title="OECD Level 2 (420.07)"></div>
+            <div class="gauge-cut" title="OECD Level 2 Proficiency (420.07)"></div>
           </div>
         </div>
 
         <div class="kpi-strip">
-          <div class="kpi-tile">
-            <div class="kpi-label">At-Risk (&lt; L2)</div>
+          <div>
+            <div class="stage-caption">At-Risk Probability</div>
             <div class="kpi-num accent" id="riskNum">42.0%</div>
+            <div class="kpi-sub" id="riskDelta">+0.0% vs. median</div>
           </div>
-          <div class="kpi-tile">
-            <div class="kpi-label">To Level 2</div>
+          <div>
+            <div class="stage-caption">Distance to Level 2</div>
             <div class="kpi-num" id="gapNum">-41.6</div>
+            <div class="kpi-sub">PISA points (cutoff 420.07)</div>
           </div>
         </div>
 
-        <div class="verdict" id="verdictBox">41.6 points below OECD Level 2.</div>
+        <div class="verdict" id="verdictBox">
+          All non-adjusted survey features remain fixed at Indonesia's empirical median.
+        </div>
+
+        <div class="stage-foot">
+          <span id="footModel">Combined 2022 + 2025</span>
+          <span>Live LightGBM BayesOpt</span>
+        </div>
       </div>
     </aside>
   </main>
@@ -581,98 +667,58 @@ const STATE = {
   config: null,
   mode: null,
   values: {},
-  scoreCur: 378.5, scoreVel: 0, scoreTgt: 378.5,
-  riskCur: 42.0,   riskVel: 0,  riskTgt: 42.0,
-  lastTs: 0,
-  rafId: null,
+  displayScore: 378.5,
+  displayRisk: 42.0,
+  animFrame: null,
   timer: null,
 };
 
-const FREQ_SHORT = ["Never", "Rarely", "Some", "Often", "Always"];
-const FREQ_VAL = ["1 Never", "2 Rarely", "3 Sometimes", "4 Often", "5 Always"];
-const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-function updateSliderFill(inp) {
-  const min = Number(inp.min), max = Number(inp.max), val = Number(inp.value);
-  const pct = ((val - min) / (max - min)) * 100;
-  inp.style.background = `linear-gradient(to right, #1D63ED 0%, #1D63ED ${pct}%, #EFECE4 ${pct}%, #EFECE4 100%)`;
-}
+const FREQ_LABELS = ["1 Never", "2 Rarely", "3 Sometimes", "4 Often", "5 Always"];
 
 function setMood(score) {
   const root = document.documentElement;
   const pill = document.getElementById("statusPill");
   if (score >= 420.07) {
-    root.style.setProperty("--mood", "#15803D");
-    root.style.setProperty("--mood-tint", "#DCFCE7");
-    pill.textContent = "Proficient";
+    root.style.setProperty("--mood", "#10B981");
+    root.style.setProperty("--mood-glow", "rgba(16, 185, 129, 0.28)");
+    pill.textContent = "Proficient (>= L2)";
   } else if (score >= 390.0) {
-    root.style.setProperty("--mood", "#B45309");
-    root.style.setProperty("--mood-tint", "#FEF3C7");
+    root.style.setProperty("--mood", "#F59E0B");
+    root.style.setProperty("--mood-glow", "rgba(245, 158, 11, 0.24)");
     pill.textContent = "Approaching L2";
   } else {
-    root.style.setProperty("--mood", "#DC2626");
-    root.style.setProperty("--mood-tint", "#FEE2E2");
+    root.style.setProperty("--mood", "#E53E49");
+    root.style.setProperty("--mood-glow", "rgba(229, 62, 73, 0.25)");
     pill.textContent = "Below Level 2";
   }
 }
 
-function springTo(targetScore, targetRisk) {
-  STATE.scoreTgt = targetScore;
-  STATE.riskTgt = targetRisk;
-  if (REDUCED_MOTION) {
-    STATE.scoreCur = targetScore;
-    STATE.riskCur = targetRisk;
-    document.getElementById("scoreNum").textContent = targetScore.toFixed(1);
-    document.getElementById("riskNum").textContent = targetRisk.toFixed(1) + "%";
-    return;
+function animateNumbers(targetScore, targetRisk) {
+  if (STATE.animFrame) cancelAnimationFrame(STATE.animFrame);
+  const startScore = STATE.displayScore;
+  const startRisk = STATE.displayRisk;
+  const t0 = performance.now();
+  const dur = 360;
+
+  function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const ease = 1 - Math.pow(1 - p, 3);
+    STATE.displayScore = startScore + (targetScore - startScore) * ease;
+    STATE.displayRisk = startRisk + (targetRisk - startRisk) * ease;
+    document.getElementById("scoreNum").textContent = STATE.displayScore.toFixed(1);
+    document.getElementById("riskNum").textContent = STATE.displayRisk.toFixed(1) + "%";
+    if (p < 1) STATE.animFrame = requestAnimationFrame(step);
   }
-  if (!STATE.rafId) {
-    STATE.lastTs = performance.now();
-    STATE.rafId = requestAnimationFrame(tickSpring);
-  }
+  STATE.animFrame = requestAnimationFrame(step);
 }
 
-function tickSpring(now) {
-  const dt = Math.min(0.05, (now - STATE.lastTs) / 1000);
-  STATE.lastTs = now;
-  const k = 200.0;
-  const c = 2.0 * Math.sqrt(k);
-
-  STATE.scoreVel += (k * (STATE.scoreTgt - STATE.scoreCur) - c * STATE.scoreVel) * dt;
-  STATE.scoreCur += STATE.scoreVel * dt;
-
-  STATE.riskVel += (k * (STATE.riskTgt - STATE.riskCur) - c * STATE.riskVel) * dt;
-  STATE.riskCur += STATE.riskVel * dt;
-
-  document.getElementById("scoreNum").textContent = STATE.scoreCur.toFixed(1);
-  document.getElementById("riskNum").textContent = STATE.riskCur.toFixed(1) + "%";
-
-  const done =
-    Math.abs(STATE.scoreTgt - STATE.scoreCur) < 0.03 &&
-    Math.abs(STATE.scoreVel) < 0.05 &&
-    Math.abs(STATE.riskTgt - STATE.riskCur) < 0.03 &&
-    Math.abs(STATE.riskVel) < 0.05;
-
-  if (done) {
-    STATE.scoreCur = STATE.scoreTgt;
-    STATE.riskCur = STATE.riskTgt;
-    STATE.scoreVel = 0;
-    STATE.riskVel = 0;
-    document.getElementById("scoreNum").textContent = STATE.scoreTgt.toFixed(1);
-    document.getElementById("riskNum").textContent = STATE.riskTgt.toFixed(1) + "%";
-    STATE.rafId = null;
-  } else {
-    STATE.rafId = requestAnimationFrame(tickSpring);
-  }
-}
-
-function buildSegmented(containerId, key, options, labels) {
+function buildSegmented(containerId, key, options, labels, highlightHigh = false) {
   const wrap = document.getElementById(containerId);
   wrap.innerHTML = "";
   options.forEach((opt, i) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "seg-btn";
+    btn.className = "seg-btn" + (highlightHigh && opt === options[options.length - 1] ? " highlight" : "");
     btn.textContent = labels[i];
     btn.dataset.val = String(opt);
     btn.addEventListener("click", () => {
@@ -698,7 +744,7 @@ function syncControlsUI() {
   ["cycle", "ST322Q01JA", "ST322Q06JA"].forEach(k => {
     if (v[k] === undefined) return;
     const valEl = document.getElementById("val_" + k);
-    if (valEl) valEl.textContent = k === "cycle" ? String(v[k]) : FREQ_VAL[v[k] - 1];
+    if (valEl) valEl.textContent = k === "cycle" ? String(v[k]) : FREQ_LABELS[v[k] - 1];
     document.querySelectorAll(`#seg_${k} .seg-btn`).forEach(btn => {
       btn.classList.toggle("active", Number(btn.dataset.val) === Number(v[k]));
     });
@@ -709,7 +755,6 @@ function syncControlsUI() {
     const lbl = document.getElementById("val_" + k);
     if (!inp || v[k] === undefined) return;
     inp.value = v[k];
-    updateSliderFill(inp);
     lbl.textContent = k === "ST255Q01JA" ? `${v[k]} / 6` : Number(v[k]).toFixed(1);
   });
 }
@@ -733,7 +778,7 @@ function applyPreset(name) {
   schedulePredict(0);
 }
 
-function schedulePredict(delay = 20) {
+function schedulePredict(delay = 35) {
   if (STATE.timer) clearTimeout(STATE.timer);
   STATE.timer = setTimeout(runPredict, delay);
 }
@@ -748,10 +793,12 @@ async function runPredict() {
   const meta = STATE.config.modes[STATE.mode];
 
   setMood(data.score);
-  springTo(data.score, data.risk);
+  animateNumbers(data.score, data.risk);
 
   const signS = data.delta_score >= 0 ? "+" : "";
-  document.getElementById("scoreDelta").textContent = `${signS}${data.delta_score.toFixed(1)} pts vs. median (${meta.base_score.toFixed(1)})`;
+  const signR = data.delta_risk >= 0 ? "+" : "";
+  document.getElementById("scoreDelta").textContent = `${signS}${data.delta_score.toFixed(1)} pts vs. Indonesian median (${meta.base_score.toFixed(1)})`;
+  document.getElementById("riskDelta").textContent = `${signR}${data.delta_risk.toFixed(1)}% vs. median (${meta.base_risk.toFixed(1)}%)`;
 
   const gapEl = document.getElementById("gapNum");
   gapEl.textContent = data.gap_to_l2 > 0 ? `-${data.gap_to_l2.toFixed(1)}` : `+${Math.abs(data.gap_to_l2).toFixed(1)}`;
@@ -761,13 +808,13 @@ async function runPredict() {
 
   const verdict = document.getElementById("verdictBox");
   if (data.gap_to_l2 <= 0) {
-    verdict.textContent = `Passes OECD Level 2 by +${Math.abs(data.gap_to_l2).toFixed(1)} points.`;
+    verdict.innerHTML = `<strong>Above OECD Level 2 (+${Math.abs(data.gap_to_l2).toFixed(1)} pts).</strong> This policy profile lifts a typical student past baseline proficiency.`;
   } else if (data.delta_score >= 10) {
-    verdict.textContent = `Strong +${data.delta_score.toFixed(1)} pt lift from classroom focus.`;
+    verdict.innerHTML = `<strong>Strong gain (+${data.delta_score.toFixed(1)} pts vs. median).</strong> Classroom focus delivers major lift, leaving ${data.gap_to_l2.toFixed(1)} pts to reach Level 2.`;
   } else if (data.delta_score <= -10) {
-    verdict.textContent = `Distraction drops math score by ${data.delta_score.toFixed(1)} points.`;
+    verdict.innerHTML = `<strong>Steep drop (${data.delta_score.toFixed(1)} pts vs. median).</strong> Constant classroom notification distraction severely erodes learning outcomes.`;
   } else {
-    verdict.textContent = `${data.gap_to_l2.toFixed(1)} points below OECD Level 2.`;
+    verdict.innerHTML = `<strong>${data.gap_to_l2.toFixed(1)} points below Level 2 (420.07).</strong> Adjusting hardware alone barely shifts scores without classroom focus.`;
   }
 }
 
@@ -775,6 +822,8 @@ function selectMode(modeKey) {
   STATE.mode = modeKey;
   const meta = STATE.config.modes[modeKey];
   STATE.values = { ...meta.defaults };
+  document.getElementById("modelMetrics").textContent = `${meta.detail}  |  ${meta.metrics}`;
+  document.getElementById("footModel").textContent = `${meta.label} (${meta.detail})`;
   document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === modeKey));
   applyPreset("median");
 }
@@ -790,14 +839,13 @@ async function boot() {
     btn.className = "mode-btn";
     btn.dataset.mode = m.mode;
     btn.textContent = m.label;
-    btn.title = `${m.detail} | ${m.metrics}`;
     btn.addEventListener("click", () => selectMode(m.mode));
     sw.appendChild(btn);
   });
 
-  buildSegmented("seg_cycle", "cycle", [2022, 2025], ["2022", "2025"]);
-  buildSegmented("seg_ST322Q01JA", "ST322Q01JA", [1, 2, 3, 4, 5], FREQ_SHORT);
-  buildSegmented("seg_ST322Q06JA", "ST322Q06JA", [1, 2, 3, 4, 5], FREQ_SHORT);
+  buildSegmented("seg_cycle", "cycle", [2022, 2025], ["2022 Cycle", "2025 Cycle"]);
+  buildSegmented("seg_ST322Q01JA", "ST322Q01JA", [1, 2, 3, 4, 5], FREQ_LABELS, true);
+  buildSegmented("seg_ST322Q06JA", "ST322Q06JA", [1, 2, 3, 4, 5], FREQ_LABELS, false);
 
   document.querySelectorAll(".preset-btn").forEach(btn => {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
@@ -809,32 +857,11 @@ async function boot() {
       STATE.values[k] = Number(inp.value);
       clearPresetActive();
       syncControlsUI();
-      schedulePredict(20);
+      schedulePredict(25);
     });
   });
 
-  const params = new URLSearchParams(window.location.search);
-  const startMode = params.get("mode") || STATE.config.default_mode;
-  const p = params.get("preset");
-  STATE.mode = startMode;
-  const meta = STATE.config.modes[startMode];
-  STATE.values = { ...meta.defaults };
-  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === startMode));
-  if (p === "focus" || p === "hardware" || p === "distracted") {
-    applyPreset(p);
-  } else if (p === "proficient") {
-    STATE.values.ST322Q01JA = 5;
-    STATE.values.ST322Q06JA = 1;
-    STATE.values.ESCS = 1.5;
-    STATE.values.ICTRES = 1.5;
-    STATE.values.EDUSHORT = -2.0;
-    STATE.values.ST255Q01JA = 6;
-    clearPresetActive();
-    syncControlsUI();
-    schedulePredict(0);
-  } else {
-    applyPreset("median");
-  }
+  selectMode(STATE.config.default_mode);
 }
 
 boot();
