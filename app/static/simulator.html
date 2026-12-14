@@ -626,6 +626,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offse
 <script>
 const STATE = {
   config: null,
+  staticBundle: false,
   mode: null,
   values: {},
   scoreCur: 378.5, scoreVel: 0, scoreTgt: 378.5,
@@ -634,6 +635,44 @@ const STATE = {
   rafId: null,
   timer: null,
 };
+
+function evalForest(trees, x) {
+  let sum = 0;
+  for (let i = 0; i < trees.length; i++) {
+    const tr = trees[i];
+    const f = tr[0], t = tr[1], l = tr[2], r = tr[3], v = tr[4];
+    let idx = 0;
+    while (f[idx] >= 0) {
+      idx = x[f[idx]] <= t[idx] ? l[idx] : r[idx];
+    }
+    sum += v[idx];
+  }
+  return sum;
+}
+
+function predictStatic(mode, values) {
+  const m = STATE.config.modes[mode];
+  const xr = m.base_vec_reg.slice();
+  const xc = m.base_vec_cls.slice();
+  for (const [k, val] of Object.entries(values)) {
+    const idx = m.feat_map[k];
+    if (idx !== undefined) {
+      const n = Number(val);
+      xr[idx] = n;
+      xc[idx] = n;
+    }
+  }
+  const score = evalForest(m.reg_trees, xr);
+  const rawCls = evalForest(m.cls_trees, xc);
+  const risk = (1.0 / (1.0 + Math.exp(-rawCls))) * 100.0;
+  const cutoff = STATE.config.cutoff;
+  return {
+    score: Math.round(score * 10) / 10,
+    risk: Math.round(risk * 10) / 10,
+    delta_score: Math.round((score - m.base_score) * 10) / 10,
+    gap_to_l2: Math.round((cutoff - score) * 10) / 10,
+  };
+}
 
 const FREQ_SHORT = ["Never", "Rarely", "Some", "Often", "Always"];
 const FREQ_VAL = ["1 Never", "2 Rarely", "3 Sometimes", "4 Often", "5 Always"];
@@ -809,12 +848,17 @@ function schedulePredict(delay = 20) {
 }
 
 async function runPredict() {
-  const res = await fetch("/api/predict", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ mode: STATE.mode, values: STATE.values }),
-  });
-  const data = await res.json();
+  let data;
+  if (STATE.staticBundle) {
+    data = predictStatic(STATE.mode, STATE.values);
+  } else {
+    const res = await fetch("/api/predict", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode: STATE.mode, values: STATE.values }),
+    });
+    data = await res.json();
+  }
   const meta = STATE.config.modes[STATE.mode];
 
   setMood(data.score);
@@ -850,8 +894,23 @@ function selectMode(modeKey) {
 }
 
 async function boot() {
-  const res = await fetch("/api/init");
-  STATE.config = await res.json();
+  const isLocalApi = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost";
+  let loaded = false;
+  if (isLocalApi) {
+    try {
+      const res = await fetch("/api/init");
+      if (res.ok) {
+        STATE.config = await res.json();
+        STATE.staticBundle = false;
+        loaded = true;
+      }
+    } catch {}
+  }
+  if (!loaded) {
+    const res = await fetch("./models.json");
+    STATE.config = await res.json();
+    STATE.staticBundle = true;
+  }
 
   const sw = document.getElementById("modeSwitch");
   Object.values(STATE.config.modes).forEach(m => {
