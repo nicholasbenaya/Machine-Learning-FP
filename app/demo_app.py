@@ -136,10 +136,10 @@ div.stButton > button:focus-visible {
   outline-offset: 2px;
 }
 
-/* Dramatic Obsidian Result Stage (echoing PPTX Slide 11) */
+/* Dramatic Obsidian Result Stage (clean border, zero left-stripe accent) */
 .result-stage {
   background: var(--obsidian);
-  border-left: 5px solid var(--crimson-bright);
+  border: 1px solid #2A303C;
   color: #FFFFFF;
   padding: 2.0rem 2.1rem 1.9rem 2.1rem;
   margin-top: 0.25rem;
@@ -230,7 +230,7 @@ div.stButton > button:focus-visible {
 
 .status-strip {
   background: var(--obsidian-soft);
-  border-left: 3px solid var(--crimson-bright);
+  border: 1px solid var(--rule-dark);
   padding: 0.85rem 1.0rem;
   font-size: 0.92rem;
   line-height: 1.45;
@@ -238,7 +238,7 @@ div.stButton > button:focus-visible {
   margin-bottom: 1.35rem;
 }
 .status-strip.pass {
-  border-left-color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 .ledger {
