@@ -5,24 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PISA Indonesia Policy Simulator</title>
 <style>
-/* Hallmark & Design-Taste Tokens — Editorial Architectural Interactive Surface */
+/* Unified Monochrome Obsidian + Alabaster + Single Crimson Accent
+   Strict Concentric Radii: Outer 24px -> Inner Box 14px -> Control 10px */
 :root {
-  --paper: #F5F4F0;
+  --bg: #F3F4F6;
   --surface: #FFFFFF;
-  --obsidian: #0D0F14;
-  --obsidian-2: #161A23;
-  --ink: #12151B;
-  --slate: #434B57;
-  --muted: #6C7480;
-  --muted-dk: #9BA3B0;
-  --rule: #E4E1D9;
-  --rule-dk: rgba(255, 255, 255, 0.11);
-  --accent: #C01E28;
-  --accent-bright: #E53E49;
-  --amber: #D97706;
-  --emerald: #10B981;
-  --mood: #E53E49;
-  --mood-glow: rgba(229, 62, 73, 0.24);
+  --recess: #F3F4F6;
+  --obsidian: #111318;
+  --obsidian-recess: #1A1E27;
+  --ink: #111318;
+  --slate: #4B5563;
+  --muted: #6B7280;
+  --muted-dk: #9CA3AF;
+  --rule: #E5E7EB;
+  --rule-dk: rgba(255, 255, 255, 0.09);
+  --accent: #B81D24;
+  --accent-dk: #E0464F;
+  --accent-glow: rgba(224, 70, 79, 0.20);
+  --r-card: 24px;
+  --r-track: 14px;
+  --r-item: 10px;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: Consolas, "SFMono-Regular", monospace;
@@ -35,47 +37,45 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
-  background-color: var(--paper);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle architectural dot-grid paper background */
 body {
-  background-image: radial-gradient(rgba(18, 21, 27, 0.065) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(17, 19, 24, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
   min-height: 100vh;
 }
 
 .shell {
-  max-width: 1320px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 28px 36px 40px 36px;
 }
 
-/* Top Bar: Minimal, zero eyebrow bloat */
+/* Top Bar */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding-bottom: 22px;
+  margin-bottom: 24px;
   border-bottom: 1px solid var(--rule);
-  margin-bottom: 28px;
 }
 
-.controls-panel, .stage, .brand { min-width: 0; }
+.brand { min-width: 0; }
 
 .brand h1 {
   font-family: var(--serif);
-  font-size: clamp(1.38rem, 2.4vw, 2.05rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.0rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.08;
+  line-height: 1.1;
   margin: 0;
   color: var(--ink);
-  overflow-wrap: break-word;
 }
 
 .brand-meta {
@@ -85,30 +85,28 @@ body {
   margin-top: 6px;
 }
 
-/* Tactile sliding pill dataset switcher */
+/* Concentric dataset switcher: outer 14px, padding 4px -> inner 10px */
 .mode-switch {
-  position: relative;
   display: inline-flex;
   background: var(--surface);
   border: 1px solid var(--rule);
   padding: 4px;
-  border-radius: 999px;
-  box-shadow: 0 2px 10px rgba(13, 15, 20, 0.04);
+  border-radius: var(--r-track);
+  gap: 4px;
+  box-shadow: 0 2px 10px rgba(17, 19, 24, 0.04);
 }
 
 .mode-btn {
-  position: relative;
-  z-index: 1;
   border: none;
   background: transparent;
   padding: 9px 18px;
-  border-radius: 999px;
+  border-radius: var(--r-item);
   cursor: pointer;
   font-family: var(--sans);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--slate);
-  transition: color 240ms var(--ease), transform 140ms var(--ease), background-color 240ms var(--ease);
+  transition: color 200ms var(--ease), background-color 220ms var(--ease), transform 140ms var(--ease);
 }
 
 .mode-btn:hover { color: var(--ink); }
@@ -122,64 +120,70 @@ body {
   outline-offset: 2px;
 }
 
-/* Main Asymmetric Studio Grid (54% controls / 46% obsidian live stage) */
+/* Equal-height stretched 2-column studio grid */
 .workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 28px;
+  align-items: stretch;
 }
 
-/* Left Panel: Tactile Policy Studio */
+/* Left Panel: Outer radius 24px, padding 24px */
 .controls-panel {
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--rule);
-  padding: 28px 30px 26px 30px;
-  box-shadow: 0 18px 48px rgba(13, 15, 20, 0.045);
+  border-radius: var(--r-card);
+  padding: 24px 26px;
+  box-shadow: 0 14px 40px rgba(17, 19, 24, 0.045);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
+/* Concentric preset track: outer 14px, padding 4px -> inner 10px */
 .preset-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 4px;
+  padding: 4px;
+  background: var(--recess);
+  border-radius: var(--r-track);
+  margin-bottom: 18px;
 }
 
 .preset-btn {
-  position: relative;
   appearance: none;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--rule);
-  padding: 11px 10px;
+  background: transparent;
+  color: var(--slate);
+  border: 1px solid transparent;
+  border-radius: var(--r-item);
+  padding: 10px 8px;
   font-family: var(--sans);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: transform 180ms var(--ease), background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+  transition: transform 160ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease);
 }
 
 .preset-btn:hover {
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  box-shadow: 0 6px 16px rgba(13, 15, 20, 0.08);
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.72);
+  transform: translateY(-1px);
 }
 
-.preset-btn:active {
-  transform: translateY(0) scale(0.97);
-}
+.preset-btn:active { transform: scale(0.97); }
 
 .preset-btn.active {
   background: var(--obsidian);
   color: #FFFFFF;
-  border-color: var(--obsidian);
-  box-shadow: 0 8px 20px rgba(13, 15, 20, 0.16);
+  box-shadow: 0 4px 12px rgba(17, 19, 24, 0.16);
 }
 
 .preset-btn.accent-pill.active {
   background: var(--accent);
-  border-color: var(--accent);
+  box-shadow: 0 4px 14px rgba(184, 29, 36, 0.28);
 }
 
 .preset-btn:focus-visible {
@@ -189,29 +193,29 @@ body {
 
 /* Control groups */
 .control-group {
-  padding: 14px 0;
+  padding: 13px 0;
   border-top: 1px solid var(--rule);
 }
 
-.control-group:first-of-type { border-top: none; padding-top: 4px; }
+.control-group:first-of-type { border-top: none; padding-top: 2px; }
 
 .ctrl-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 12px;
-  margin-bottom: 10px;
+  gap: 10px;
+  margin-bottom: 9px;
 }
 
 .ctrl-title {
-  font-size: 0.93rem;
+  font-size: 0.91rem;
   font-weight: 600;
   color: var(--ink);
 }
 
 .ctrl-code {
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   color: var(--muted);
   margin-left: 6px;
   font-weight: 400;
@@ -219,50 +223,52 @@ body {
 
 .ctrl-val {
   font-family: var(--mono);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--ink);
-  min-width: 58px;
-  text-align: right;
+  white-space: nowrap;
 }
 
-/* Segmented tactile buttons for ordinal 1-5 & year selectors */
+/* Concentric segmented track: outer 14px, padding 4px -> inner 10px */
 .seg-group {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 6px;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--recess);
+  border-radius: var(--r-track);
 }
 
 .seg-btn {
-  border: 1px solid var(--rule);
-  background: var(--paper);
+  border: none;
+  background: transparent;
   color: var(--slate);
+  border-radius: var(--r-item);
   padding: 8px 4px;
   font-family: var(--sans);
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 140ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+  transition: transform 140ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease), box-shadow 200ms var(--ease);
 }
 
 .seg-btn:hover {
-  border-color: var(--ink);
+  background: rgba(255, 255, 255, 0.75);
   color: var(--ink);
-  transform: translateY(-1px);
 }
 
 .seg-btn:active { transform: scale(0.96); }
 
 .seg-btn.active {
   background: var(--obsidian);
-  border-color: var(--obsidian);
   color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.14);
 }
 
 .seg-btn.active.highlight {
   background: var(--accent);
-  border-color: var(--accent);
+  box-shadow: 0 2px 10px rgba(184, 29, 36, 0.26);
 }
 
 .seg-btn:focus-visible {
@@ -270,11 +276,11 @@ body {
   outline-offset: 2px;
 }
 
-/* Custom precision hairline range sliders */
+/* Precision Sliders */
 .slider-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 26px;
+  gap: 15px 24px;
   padding-top: 14px;
   border-top: 1px solid var(--rule);
 }
@@ -285,8 +291,9 @@ input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 4px;
-  background: #DCD9D0;
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E5EA;
   outline: none;
   cursor: pointer;
 }
@@ -294,22 +301,22 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--obsidian);
-  border: 2px solid #FFFFFF;
-  box-shadow: 0 2px 6px rgba(13, 15, 20, 0.25);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(17, 19, 24, 0.25);
   transition: transform 160ms var(--ease), background-color 180ms var(--ease);
 }
 
 input[type="range"]:hover::-webkit-slider-thumb {
-  transform: scale(1.22);
+  transform: scale(1.18);
   background: var(--accent);
 }
 
 input[type="range"]:active::-webkit-slider-thumb {
-  transform: scale(1.3);
+  transform: scale(1.26);
   background: var(--accent);
 }
 
@@ -326,39 +333,49 @@ input[type="range"]:focus-visible {
   margin-top: 5px;
 }
 
-/* Right Panel: Dynamic Obsidian Stage with Living Mood Aura (zero AI left-stripe border) */
+/* Right Panel: Equal-height Obsidian Stage, concentric radius 24px, centered rhythm */
 .stage {
-  position: sticky;
-  top: 24px;
+  min-width: 0;
+  position: relative;
   background: var(--obsidian);
   color: #FFFFFF;
-  padding: 36px 36px 32px 36px;
+  border-radius: var(--r-card);
+  padding: 28px 30px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 28px 64px rgba(13, 15, 20, 0.22);
+  border: 1px solid var(--rule-dk);
+  box-shadow: 0 22px 54px rgba(17, 19, 24, 0.18);
+  display: flex;
+  flex-direction: column;
 }
 
-/* Ambient radial glow that shifts smoothly with student proficiency */
 .stage::before {
   content: "";
   position: absolute;
-  top: -110px;
+  top: -100px;
   right: -90px;
-  width: 380px;
-  height: 380px;
+  width: 360px;
+  height: 360px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--mood-glow) 0%, rgba(13, 15, 20, 0) 70%);
+  background: radial-gradient(circle, var(--accent-glow) 0%, rgba(17, 19, 24, 0) 70%);
   pointer-events: none;
-  transition: background 520ms var(--ease);
+  transition: opacity 420ms var(--ease);
 }
 
-.stage-inner { position: relative; z-index: 1; }
+.stage-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  gap: 20px;
+}
 
 .stage-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  gap: 12px;
 }
 
 .stage-caption {
@@ -366,18 +383,33 @@ input[type="range"]:focus-visible {
   color: var(--muted-dk);
 }
 
+/* Concentric status pill */
 .live-pill {
   font-family: var(--mono);
-  font-size: 0.74rem;
-  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--r-item);
+  background: var(--obsidian-recess);
   border: 1px solid var(--rule-dk);
-  color: var(--mood);
-  transition: color 360ms var(--ease), border-color 360ms var(--ease);
+  color: var(--accent-dk);
+  transition: color 320ms var(--ease), background-color 320ms var(--ease), border-color 320ms var(--ease);
+}
+
+.live-pill.proficient {
+  background: #FFFFFF;
+  color: var(--obsidian);
+  border-color: #FFFFFF;
+}
+
+/* Vertically centered Hero Score Block */
+.hero-block {
+  padding: 10px 0 4px 0;
 }
 
 .score-display {
   font-family: var(--serif);
-  font-size: clamp(4.2rem, 6vw, 5.4rem);
+  font-size: clamp(4.5rem, 6.2vw, 5.8rem);
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: -0.03em;
@@ -388,29 +420,29 @@ input[type="range"]:focus-visible {
 
 .score-delta {
   font-family: var(--mono);
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 0.94rem;
+  font-weight: 600;
   margin-top: 12px;
-  margin-bottom: 28px;
-  color: var(--mood);
-  transition: color 360ms var(--ease);
+  color: var(--accent-dk);
+  transition: color 300ms var(--ease);
 }
 
-/* Precision Gauge against OECD Level 2 (420.07) */
-.gauge { margin-bottom: 28px; }
+.score-delta.positive { color: #FFFFFF; }
 
+/* Rounded Level 2 Gauge */
 .gauge-labels {
   display: flex;
   justify-content: space-between;
   font-family: var(--mono);
   font-size: 0.74rem;
   color: var(--muted-dk);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 
 .gauge-track {
   position: relative;
-  height: 8px;
+  height: 10px;
+  border-radius: 999px;
   background: rgba(255, 255, 255, 0.10);
   width: 100%;
 }
@@ -418,15 +450,19 @@ input[type="range"]:focus-visible {
 .gauge-fill {
   height: 100%;
   width: 50%;
-  background: var(--mood);
-  transition: width 420ms var(--ease), background-color 420ms var(--ease);
+  border-radius: 999px;
+  background: var(--accent-dk);
+  transition: width 420ms var(--ease), background-color 380ms var(--ease);
 }
+
+.gauge-fill.proficient { background: #FFFFFF; }
 
 .gauge-cut {
   position: absolute;
-  top: -6px;
-  bottom: -6px;
-  width: 2px;
+  top: -5px;
+  bottom: -5px;
+  width: 2.5px;
+  border-radius: 2px;
   background: #FFFFFF;
   left: 68.03%;
 }
@@ -435,39 +471,44 @@ input[type="range"]:focus-visible {
 .kpi-strip {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  padding: 20px 0;
-  border-top: 1px solid var(--rule-dk);
-  border-bottom: 1px solid var(--rule-dk);
-  margin-bottom: 22px;
+  gap: 14px;
+}
+
+.kpi-tile {
+  background: var(--obsidian-recess);
+  border: 1px solid var(--rule-dk);
+  border-radius: var(--r-track);
+  padding: 16px 18px;
 }
 
 .kpi-num {
   font-family: var(--serif);
-  font-size: 2.05rem;
+  font-size: 2.0rem;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.08;
   color: #FFFFFF;
+  margin-top: 4px;
   font-variant-numeric: tabular-nums;
 }
 
-.kpi-num.accent { color: var(--mood); transition: color 360ms var(--ease); }
+.kpi-num.accent { color: var(--accent-dk); }
 
 .kpi-sub {
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   color: var(--muted-dk);
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
+/* Concentric inner verdict surface: radius 14px matching kpi-tiles */
 .verdict {
-  background: var(--obsidian-2);
+  background: var(--obsidian-recess);
   border: 1px solid var(--rule-dk);
-  padding: 15px 17px;
-  font-size: 0.92rem;
+  border-radius: var(--r-track);
+  padding: 16px 18px;
+  font-size: 0.90rem;
   line-height: 1.48;
-  color: #E5E7EB;
-  margin-bottom: 18px;
+  color: #D1D5DB;
 }
 
 .verdict strong { color: #FFFFFF; }
@@ -479,17 +520,18 @@ input[type="range"]:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule-dk);
 }
 
-/* Entrance animation */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .controls-panel, .stage {
-  animation: fadeUp 460ms var(--ease) both;
+  animation: fadeUp 440ms var(--ease) both;
 }
-.stage { animation-delay: 80ms; }
+.stage { animation-delay: 70ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -499,17 +541,16 @@ input[type="range"]:focus-visible {
 }
 
 @media (max-width: 960px) {
-  .shell { padding: 18px 14px 32px 14px; width: 100%; max-width: 100%; }
+  .shell { padding: 18px 16px 32px 16px; }
   .topbar { flex-direction: column; align-items: flex-start; gap: 12px; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .stage { position: static; order: -1; padding: 24px 18px; width: 100%; }
-  .controls-panel { padding: 20px 16px; width: 100%; }
+  .stage { order: -1; padding: 22px 20px; }
+  .controls-panel { padding: 20px 18px; }
   .preset-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slider-grid { grid-template-columns: minmax(0, 1fr); }
-  .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  .seg-btn { flex: 1 1 30%; font-size: 0.74rem; padding: 8px 6px; min-width: 0; }
-  .ctrl-head { flex-wrap: wrap; gap: 4px; }
-  .kpi-strip { grid-template-columns: 1fr; gap: 14px; }
+  .seg-group { display: flex; flex-wrap: wrap; }
+  .seg-btn { flex: 1 1 30%; font-size: 0.74rem; padding: 8px 6px; }
+  .kpi-strip { grid-template-columns: 1fr; }
   .stage-foot { flex-direction: column; gap: 4px; }
 }
 </style>
@@ -526,35 +567,37 @@ input[type="range"]:focus-visible {
 
   <main class="workspace">
     <section class="controls-panel" aria-label="Policy controls">
-      <div class="preset-row" id="presetRow">
-        <button class="preset-btn active" data-preset="median" type="button">Median Student</button>
-        <button class="preset-btn" data-preset="hardware" type="button">Hardware Only</button>
-        <button class="preset-btn" data-preset="distracted" type="button">Distracted Class</button>
-        <button class="preset-btn accent-pill" data-preset="focus" type="button">Digital Focus</button>
-      </div>
-
-      <div class="control-group" id="cycleGroup" style="display:none">
-        <div class="ctrl-head">
-          <span class="ctrl-title">PISA Assessment Year <span class="ctrl-code">cycle</span></span>
-          <span class="ctrl-val" id="val_cycle">2025</span>
+      <div>
+        <div class="preset-row" id="presetRow">
+          <button class="preset-btn active" data-preset="median" type="button">Median Student</button>
+          <button class="preset-btn" data-preset="hardware" type="button">Hardware Only</button>
+          <button class="preset-btn" data-preset="distracted" type="button">Distracted Class</button>
+          <button class="preset-btn accent-pill" data-preset="focus" type="button">Digital Focus</button>
         </div>
-        <div class="seg-group" id="seg_cycle"></div>
-      </div>
 
-      <div class="control-group">
-        <div class="ctrl-head">
-          <span class="ctrl-title">Turn off social notifications in class <span class="ctrl-code">ST322Q01JA (#1 Driver)</span></span>
-          <span class="ctrl-val" id="val_ST322Q01JA">4</span>
+        <div class="control-group" id="cycleGroup" style="display:none">
+          <div class="ctrl-head">
+            <span class="ctrl-title">PISA Assessment Year <span class="ctrl-code">cycle</span></span>
+            <span class="ctrl-val" id="val_cycle">2025</span>
+          </div>
+          <div class="seg-group" id="seg_cycle"></div>
         </div>
-        <div class="seg-group" id="seg_ST322Q01JA"></div>
-      </div>
 
-      <div class="control-group">
-        <div class="ctrl-head">
-          <span class="ctrl-title">Pressure to stay online &amp; reply in class <span class="ctrl-code">ST322Q06JA</span></span>
-          <span class="ctrl-val" id="val_ST322Q06JA">2</span>
+        <div class="control-group">
+          <div class="ctrl-head">
+            <span class="ctrl-title">Turn off social notifications in class <span class="ctrl-code">ST322Q01JA (#1 Driver)</span></span>
+            <span class="ctrl-val" id="val_ST322Q01JA">4</span>
+          </div>
+          <div class="seg-group" id="seg_ST322Q01JA"></div>
         </div>
-        <div class="seg-group" id="seg_ST322Q06JA"></div>
+
+        <div class="control-group">
+          <div class="ctrl-head">
+            <span class="ctrl-title">Pressure to stay online &amp; reply in class <span class="ctrl-code">ST322Q06JA</span></span>
+            <span class="ctrl-val" id="val_ST322Q06JA">2</span>
+          </div>
+          <div class="seg-group" id="seg_ST322Q06JA"></div>
+        </div>
       </div>
 
       <div class="slider-grid">
@@ -597,7 +640,7 @@ input[type="range"]:focus-visible {
         <div class="slider-item">
           <div class="ctrl-head">
             <span class="ctrl-title">Books at home <span class="ctrl-code">ST255Q01JA</span></span>
-            <span class="ctrl-val" id="val_ST255Q01JA">3</span>
+            <span class="ctrl-val" id="val_ST255Q01JA">3 / 6</span>
           </div>
           <input type="range" id="in_ST255Q01JA" min="1" max="6" step="1" value="3">
           <div class="slider-hint"><span>0-10 books</span><span>&gt;500 books</span></div>
@@ -621,8 +664,10 @@ input[type="range"]:focus-visible {
           <span class="live-pill" id="statusPill">Below Level 2</span>
         </div>
 
-        <div class="score-display" id="scoreNum">378.5</div>
-        <div class="score-delta" id="scoreDelta">+0.0 pts vs. Indonesian median</div>
+        <div class="hero-block">
+          <div class="score-display" id="scoreNum">378.5</div>
+          <div class="score-delta" id="scoreDelta">+0.0 pts vs. Indonesian median</div>
+        </div>
 
         <div class="gauge">
           <div class="gauge-labels">
@@ -637,12 +682,12 @@ input[type="range"]:focus-visible {
         </div>
 
         <div class="kpi-strip">
-          <div>
+          <div class="kpi-tile">
             <div class="stage-caption">At-Risk Probability</div>
             <div class="kpi-num accent" id="riskNum">42.0%</div>
             <div class="kpi-sub" id="riskDelta">+0.0% vs. median</div>
           </div>
-          <div>
+          <div class="kpi-tile">
             <div class="stage-caption">Distance to Level 2</div>
             <div class="kpi-num" id="gapNum">-41.6</div>
             <div class="kpi-sub">PISA points (cutoff 420.07)</div>
@@ -675,22 +720,22 @@ const STATE = {
 
 const FREQ_LABELS = ["1 Never", "2 Rarely", "3 Sometimes", "4 Often", "5 Always"];
 
-function setMood(score) {
-  const root = document.documentElement;
+function updateSliderFill(inp) {
+  const min = Number(inp.min), max = Number(inp.max), val = Number(inp.value);
+  const pct = ((val - min) / (max - min)) * 100;
+  inp.style.background = `linear-gradient(to right, #111318 0%, #111318 ${pct}%, #E2E5EA ${pct}%, #E2E5EA 100%)`;
+}
+
+function setStatusState(score, delta) {
   const pill = document.getElementById("statusPill");
-  if (score >= 420.07) {
-    root.style.setProperty("--mood", "#10B981");
-    root.style.setProperty("--mood-glow", "rgba(16, 185, 129, 0.28)");
-    pill.textContent = "Proficient (>= L2)";
-  } else if (score >= 390.0) {
-    root.style.setProperty("--mood", "#F59E0B");
-    root.style.setProperty("--mood-glow", "rgba(245, 158, 11, 0.24)");
-    pill.textContent = "Approaching L2";
-  } else {
-    root.style.setProperty("--mood", "#E53E49");
-    root.style.setProperty("--mood-glow", "rgba(229, 62, 73, 0.25)");
-    pill.textContent = "Below Level 2";
-  }
+  const fill = document.getElementById("gaugeFill");
+  const deltaEl = document.getElementById("scoreDelta");
+  const isPass = score >= 420.07;
+
+  pill.classList.toggle("proficient", isPass);
+  fill.classList.toggle("proficient", isPass);
+  deltaEl.classList.toggle("positive", delta >= 0.05 || isPass);
+  pill.textContent = isPass ? "Proficient (>= L2)" : (score >= 390.0 ? "Approaching L2" : "Below Level 2");
 }
 
 function animateNumbers(targetScore, targetRisk) {
@@ -755,6 +800,7 @@ function syncControlsUI() {
     const lbl = document.getElementById("val_" + k);
     if (!inp || v[k] === undefined) return;
     inp.value = v[k];
+    updateSliderFill(inp);
     lbl.textContent = k === "ST255Q01JA" ? `${v[k]} / 6` : Number(v[k]).toFixed(1);
   });
 }
@@ -792,7 +838,7 @@ async function runPredict() {
   const data = await res.json();
   const meta = STATE.config.modes[STATE.mode];
 
-  setMood(data.score);
+  setStatusState(data.score, data.delta_score);
   animateNumbers(data.score, data.risk);
 
   const signS = data.delta_score >= 0 ? "+" : "";
